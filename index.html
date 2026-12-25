@@ -130,6 +130,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 #quick-sum input{width:78px;height:20px;font-size:11px;border:1px solid var(--border);border-radius:5px;padding:0 4px;}
 #quick-sum .qs-tg{position:absolute;top:2px;right:4px;background:none;border:none;cursor:pointer;color:var(--text3);font-size:11px;}
 #quick-sum.min .qs-more{display:none;}
+#floor-bar{position:absolute;right:10px;top:96px;z-index:100;width:124px;max-height:calc(100% - 190px);overflow-y:auto;background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:6px;font-size:11px;color:var(--text);}
+#floor-bar button{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;min-height:28px;padding:3px 7px;margin-bottom:3px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);font-size:11px;cursor:pointer;white-space:nowrap;}
+#floor-bar button span{font-size:10px;color:var(--text3);}
+#floor-bar button.fb-t{border:none;background:none;min-height:22px;font-size:10px;font-weight:700;color:var(--text3);padding:0 2px;}#floor-bar.min{width:92px;padding:4px;}#floor-bar.min button{margin:0;}
+#floor-bar .fb-b.on{background:#2563eb;border-color:#2563eb;color:#fff;}#floor-bar .fb-b.on span{color:#fff;}
+#floor-bar .fb-a{justify-content:center;font-size:10px;font-weight:700;}#floor-bar .fb-a.pri{border-color:#2563eb;color:#2563eb;}
+#floor-bar .fb-w{font-size:10px;color:#b45309;line-height:1.4;margin:3px 0;}
+#floor-bar .fb-f{border-top:1px solid var(--border);padding-top:5px;font-size:10px;line-height:1.6;}#floor-bar .fb-f div{display:flex;align-items:center;gap:2px;margin-bottom:4px;}
+#floor-bar .fb-f select{flex:1;min-width:0;height:26px;font-size:11px;border:1px solid var(--border);border-radius:5px;background:#fff;color:var(--text);}
 #hud{position:absolute;bottom:10px;left:10px;z-index:100;background:rgba(255,255,255,.92);color:var(--text2);font-size:10px;padding:5px 10px;border-radius:6px;border:1px solid var(--border);pointer-events:none;}
 #shortcut-hint{position:absolute;bottom:10px;right:10px;z-index:100;background:rgba(255,255,255,.92);color:var(--text3);font-size:9px;padding:5px 10px;border-radius:6px;border:1px solid var(--border);pointer-events:none;line-height:1.7;}
 #sel-bar{display:none;position:absolute;top:10px;right:10px;z-index:100;background:rgba(20,20,30,.92);color:#fff;font-size:11px;font-weight:600;padding:8px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.15);box-shadow:0 4px 20px rgba(0,0,0,.35);min-width:180px;backdrop-filter:blur(8px);}
@@ -251,6 +260,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   #hud{top:8px!important;right:8px!important;bottom:auto!important;left:auto!important;font-size:10px;}
   #shortcut-hint{display:none!important;}
   #sel-bar{top:50px!important;right:8px!important;}
+  #floor-bar{right:8px;top:132px;width:112px;max-height:calc(100vh - 350px);}#floor-bar button{min-height:34px;}
   #layer-btn{bottom:auto;top:auto;left:auto;right:8px;bottom:var(--qs-h,130px);}
   #layer-pop{top:auto;left:auto;right:8px;bottom:calc(var(--qs-h,130px) + 34px);max-height:55vh;overflow:auto;}
   #mode-badge{top:auto!important;bottom:var(--qs-h,130px);left:8px;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -339,7 +349,7 @@ details.sb-sec>.sec-body>.lbl{margin-top:8px;}
       <label><input type="checkbox" id="sheet-dims" checked onchange="renderSheetPreview()"> 離隔・建物寸法</label>
       <label><input type="checkbox" id="sheet-road" checked onchange="renderSheetPreview()"> 前面道路の帯</label>
       <label><input type="checkbox" id="sheet-parkno" checked onchange="renderSheetPreview()"> 駐車番号</label>
-      <label title="図面風（白黒）のとき、左に「1階平面図（配置図）」、右に「基準階平面図（2階〜）」を同じ縮尺で並べます。1階は駐車場・エントランスなどと、上階の住戸の外形（点線＝ピロティ）を描きます"><input type="checkbox" id="sheet-split" onchange="renderSheetPreview()"> 1階と基準階を並べる</label>
+      <label title="図面風（白黒）のとき、左に「1階平面図（配置図）」、右に「基準階平面図（2階〜）」を同じ縮尺で並べます。1階は駐車場・エントランスなどと、上階の住戸の外形（点線＝ピロティ）を描きます"><input type="checkbox" id="sheet-split" onchange="renderSheetPreview()"> 1階と基準階を並べる（階でプランが違うときは自動で全部並べます）</label>
       <label title="施行令128条の敷地内通路（階段・出入口→道路、幅1.5m以上。3階以下かつ延べ200㎡未満は0.9m）の経路を点線と矢印で描きます"><input type="checkbox" id="sheet-evac" onchange="renderSheetPreview()"> 避難通路</label>
       <label title="外すと右側の計画概要・面積表・法規チェックを印刷せず、図面を横いっぱいに大きく描きます（表題欄は右下に）"><input type="checkbox" id="sheet-panel" checked onchange="renderSheetPreview()"> 右側の計画概要（表）を印刷</label>
     </div>
@@ -404,7 +414,7 @@ details.sb-sec>.sec-body>.lbl{margin-top:8px;}
 </div>
 <div id="app">
 <aside id="sidebar"><div id="drawer-handle" style="display:none;"></div>
-  <div class="sb-head"><div class="sb-title">敷地タイルプランナー v11.7</div><div class="sb-sub">PRO PLANNING EDITION</div></div>
+  <div class="sb-head"><div class="sb-title">敷地タイルプランナー v12.0</div><div class="sb-sub">PRO PLANNING EDITION</div></div>
   <details class="sb-sec" data-acc="map" open=""><summary class="lbl">① 地図・キャリブレーション</summary><div class="sec-body">
     
     <button class="btn-primary" style="background:#475569;" onclick="document.getElementById('map-input').click()">📂 公図PDF・画像を開く</button>
@@ -797,6 +807,7 @@ details.sb-sec>.sec-body>.lbl{margin-top:8px;}
   <div id="quick-sum" style="display:none;"><button class="qs-tg" onclick="toggleQuickSum()" title="たたむ／広げる">▾</button><div id="quick-sum-body"></div>
     <div class="qs-row qs-more" style="margin-top:3px;"><span class="qs-i"><span class="qs-l">土地価格</span><input type="number" id="land-price" min="0" step="10" placeholder="総額" oninput="updateQuickSum()" title="一種単価の計算に使う土地の総額（万円）"> 万円</span></div></div>
   <div id="sel-bar" style="display: none;"></div>
+  <div id="floor-bar" style="display:none;"></div>
   <div id="hud">1m=<span id="hud-ppm">10.0</span>px | zoom:<span id="hud-zoom">100</span>% | <span id="hud-extra"></span></div>
   <div id="shortcut-hint">Ctrl+Z 戻す / Ctrl+Y やり直す | Ctrl+C/V コピペ | F 全体表示<br>Shift+ドラッグ 範囲選択 | Ctrl+クリック 追加選択 | 端・角ドラッグでサイズ変更<br>R 90°／Shift+R 15°回転 | 矢印 0.1m移動（Shift 1m） | Ctrl+A 全選択 | Del 削除 | Esc 解除</div>
 </div>
@@ -990,6 +1001,7 @@ var polyG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendC
 var guideG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(guideG);
 var calibG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(calibG);
 var measureG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(measureG);
+var floorG=document.createElementNS('http://www.w3.org/2000/svg','g');floorG.id='floor-ghost';floorG.setAttribute('pointer-events','none');svg.appendChild(floorG);
 var tileG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(tileG);
 var snapG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(snapG);
 var boxG=document.createElementNS('http://www.w3.org/2000/svg','g');svg.appendChild(boxG);
@@ -1192,7 +1204,7 @@ function _suppressNextClick(){_suppressClick=true;setTimeout(function(){_suppres
 wrap.addEventListener('mousedown',function(e){
   if(e.button!==0)return;
   if(calibMode||measureMode||guideMode||polyMode||setbackMode||entryMode||northMode||edgeParkMode)return;
-  if(e.target.closest&&e.target.closest('#sel-bar,#hud,#mode-badge,#quick-sum,#layer-btn,#layer-pop'))return;
+  if(e.target.closest&&e.target.closest('#sel-bar,#floor-bar,#hud,#mode-badge,#quick-sum,#layer-btn,#layer-pop'))return;
   var t=_tileFromEvent(e);
   if(e.shiftKey&&currentTool!=='erase'){
     var rect=wrap.getBoundingClientRect();
@@ -1307,7 +1319,7 @@ document.addEventListener('mouseup',function(e){
       rowPts.forEach(function(p){
         if(ovOn&&checkOverlap(p.x,p.y,currentTool,currentRot,null)){skipped++;return;}
         if(_sbHit(currentTool==='free'&&freeConfig.bldg?'freeB':currentTool,p.x,p.y,rdef.w*ppm,rdef.d*ppm,currentRot)){skipped++;return;}
-        createTileInternal(p.x,p.y,currentTool,currentRot);placed++;
+        var _nf=_newFl(currentTool),_nt=createTileInternal(p.x,p.y,currentTool,currentRot);if(_nf){_nt.fl=_nf;reposTile(_nt);}placed++;
       });
       if(placed===0)tileHistory.pop(); // 何も置けなかったら履歴を戻す
       if(skipped>0)document.getElementById('hud-extra').textContent=placed+'枚配置 / '+skipped+'枚は重なり・SBのため省略';
@@ -1333,7 +1345,7 @@ document.addEventListener('mouseup',function(e){
     if(_boxAdd)_suppressNextClick();
     if(bigEnough){
       if(!_boxAdd&&!e.shiftKey)selectedTiles=[];
-      tiles.forEach(function(t){if(t.cx>=boxRect.x&&t.cx<=boxRect.x+boxRect.w&&t.cy>=boxRect.y&&t.cy<=boxRect.y+boxRect.h){if(selectedTiles.indexOf(t)<0)selectedTiles.push(t);}});
+      tiles.forEach(function(t){if(!t._hid&&t.cx>=boxRect.x&&t.cx<=boxRect.x+boxRect.w&&t.cy>=boxRect.y&&t.cy<=boxRect.y+boxRect.h){if(selectedTiles.indexOf(t)<0)selectedTiles.push(t);}});
       selectedTile=selectedTiles.length===1?selectedTiles[0]:null;
       tiles.forEach(reposTile);updateSelBar();
     }
@@ -1341,7 +1353,7 @@ document.addEventListener('mouseup',function(e){
   }
 });
 wrap.addEventListener('click',function(e){
-  if(e.target.closest&&e.target.closest('#quick-sum,#sel-bar,#layer-btn,#layer-pop'))return;
+  if(e.target.closest&&e.target.closest('#quick-sum,#sel-bar,#floor-bar,#layer-btn,#layer-pop'))return;
   if(isPanning||boxSelecting||wasPanning||wasRowDrag||_suppressClick)return;
 
   var rect=wrap.getBoundingClientRect();
@@ -1621,7 +1633,7 @@ function trySnap(cx,cy,type,rot,self){
   // ── 1. 他のタイルへのスナップ ──
   // 同種・同角度のタイルには距離ボーナス（より強く引き寄せる）
   tiles.forEach(function(t){
-    if(t===self)return;
+    if(t===self||(t._hid&&!t._ghost))return;
     var td=getTileDef(t),tpw=td.w*ppm,tph=td.d*ppm;
     var r=t.rot*Math.PI/180,cos=Math.cos(r),sin=Math.sin(r);
     function rot2(x,y){return{x:x*cos-y*sin+t.cx,y:x*sin+y*cos+t.cy};}
@@ -1701,10 +1713,11 @@ function trySnap(cx,cy,type,rot,self){
   return best;
 }
 function checkOverlap(cx,cy,type,rot,excl){
-  var def=getTileDef({type:type,freeConfig:type==='free'?freeConfig:null});
+  var def=excl?getTileDef(excl):getTileDef({type:type,freeConfig:type==='free'?freeConfig:null});
   var C=_rectCorners(cx,cy,def.w*ppm,def.d*ppm,rot);
+  var F=_curF(),me=_flr(excl||{type:type,fl:_newFl(type)},F); // 階が違うタイルどうしは重なってよい（エントランスの上の住戸など）
   for(var i=0;i<tiles.length;i++){
-    var t=tiles[i];if(t===excl)continue;
+    var t=tiles[i];if(t===excl||!_flrHit(me,_flr(t,F)))continue;
     var td=getTileDef(t);
     if(_convexOverlap(C,_rectCorners(t.cx,t.cy,td.w*ppm,td.d*ppm,t.rot),2))return true; // 回転も考慮（2pxの接触は許容）
   }
@@ -1716,7 +1729,7 @@ function showFlash(cx,cy){clearEl(snapG);snapG.appendChild(mkS('circle',{cx:cx,c
 // タイル（ID・自動配置フラグ込み）・グループ・敷地・セットバック・進入辺/北辺・測定線・補助線を丸ごと記録
 function snapshotTiles(){
   return{
-    tiles:tiles.map(function(t){return{id:t.id,cx:t.cx,cy:t.cy,type:t.type,rot:t.rot,rW:t.rW,customW:t.customW,customD:t.customD,g1:t.g1||null,mech:t.mech||null,autoGen:!!t.autoGen,freeConfig:t.freeConfig?{name:t.freeConfig.name,w:t.freeConfig.w,d:t.freeConfig.d,bldg:!!t.freeConfig.bldg}:null};}),
+    tiles:tiles.map(function(t){return{id:t.id,cx:t.cx,cy:t.cy,type:t.type,rot:t.rot,rW:t.rW,customW:t.customW,customD:t.customD,g1:t.g1||null,fl:t.fl?{a:t.fl.a,b:t.fl.b}:null,mech:t.mech||null,autoGen:!!t.autoGen,freeConfig:t.freeConfig?{name:t.freeConfig.name,w:t.freeConfig.w,d:t.freeConfig.d,bldg:!!t.freeConfig.bldg}:null};}),
     groups:groups.map(function(g){return{id:g.id,tileIds:g.tileIds.slice()};}),gid:gid,
     measures:measureLines.map(function(m){return{pts:[{x:m.pts[0].x,y:m.pts[0].y},{x:m.pts[1].x,y:m.pts[1].y}],dist:m.dist};}),
     guides:guideLines.map(function(g){return{pts:[{x:g.pts[0].x,y:g.pts[0].y},{x:g.pts[1].x,y:g.pts[1].y}]};}),
@@ -1742,7 +1755,7 @@ function applyTileState(state){
     if(s.rW!==undefined&&s.rW!==null)t.rW=s.rW;
     if(s.customW!==undefined&&s.customW!==null)t.customW=s.customW;
     if(s.customD!==undefined&&s.customD!==null)t.customD=s.customD;
-    if(s.g1)t.g1=s.g1;
+    if(s.g1)t.g1=s.g1;if(s.fl)t.fl={a:s.fl.a,b:s.fl.b};
     _restoreMech(t,s);
     if(s.autoGen)t.autoGen=true;
     if(tmp)freeConfig=tmp;reposTile(t);
@@ -1803,7 +1816,7 @@ function closeFreeModal(){document.getElementById('free-modal').classList.remove
 function confirmFreeModal(){var name=document.getElementById('free-name').value.trim()||'フリー';var w=parseFloat(document.getElementById('free-w').value)||4;var d=parseFloat(document.getElementById('free-d').value)||4;freeConfig={name:name,w:w,d:d,bldg:document.getElementById('free-bldg').checked};DEFS.free.w=w;DEFS.free.d=d;DEFS.free.label=name;closeFreeModal();setTool('free');}
 
 // ── タイル作成 ──
-function createTile(cx,cy,type,rot){var t=createTileInternal(cx,cy,type,rot);updateMetrics();return t;}
+function createTile(cx,cy,type,rot){var nf=_newFl(type),t=createTileInternal(cx,cy,type,rot);if(nf){t.fl=nf;reposTile(t);}updateMetrics();return t;}
 function createTileInternal(cx,cy,type,rot,forceId){
   var def=DEFS[type],id;
   if(forceId){id=forceId;var _n=parseInt(String(forceId).replace(/\D/g,''));if(!isNaN(_n)&&_n>=uid)uid=_n+1;}else id='T'+(uid++);
@@ -1939,7 +1952,7 @@ function reposTile(t){
       t._1fBadgeTxt.setAttribute('x',pw*0.14);t._1fBadgeTxt.setAttribute('y',ph*0.11);
       t._1fBadgeTxt.setAttribute('font-size',Math.max(8,fs*0.72));
     } else {
-      t.lbl.textContent='🏢 住棟';
+      t.lbl.textContent=_flLabel(t)||'🏢 住棟';
       t.lbl.setAttribute('x',pw/2);t.lbl.setAttribute('y',ph*0.38);t.lbl.setAttribute('font-size',fs);
       t.dim.textContent='専有'+exclusiveArea+'㎡/戸';
       t.dim.setAttribute('x',pw/2);t.dim.setAttribute('y',ph*0.58);t.dim.setAttribute('font-size',Math.max(8,fs*0.75));
@@ -1965,6 +1978,8 @@ function reposTile(t){
     if(t.type!=='textbox')t.lbl.textContent=def.label; else t.lbl.textContent='';t.lbl.setAttribute('x',pw/2);t.lbl.setAttribute('y',ph/2-fs2*0.7);t.lbl.setAttribute('font-size',fs2);
     t.dim.textContent=def.w+'x'+def.d+'m'+(t.type==='mechpark'?' '+(MECH_KINDS[(t.mech&&t.mech.k)||'free'].lv?mechCols(t)+'列×'+MECH_KINDS[t.mech.k].lv+'段 ':MECH_KINDS[(t.mech&&t.mech.k)||'free'].P?MECH_KINDS[t.mech.k].short+' ':'')+mechCapOf(t)+'台':t.type==='bike'?' 約'+bikeCap(def.w*def.d)+'台':t.type==='trash'?' '+(def.w*def.d).toFixed(1)+'㎡':'');t.dim.setAttribute('x',pw/2);t.dim.setAttribute('y',ph/2+fs2*0.8);t.dim.setAttribute('font-size',fs2*0.78);
   }
+  if(t.entBar){var up=_flr(t,99).a>2;t.entBar.style.display=up?'none':'';if(up)t.entLbl.textContent='';else if(t._below){t.entLbl.textContent='下：'+t._below;t.entLbl.setAttribute('font-size',Math.max(5,Math.min(parseFloat(t.entLbl.getAttribute('font-size')),pw/(t._below.length+3))));t.entBar.setAttribute('fill','rgba(148,163,184,0.25)');}}
+  if(t.fl&&t.type!=='unit')t.lbl.textContent=def.label+' '+_flLabel(t);
   // 1枚だけ選択中のタイルは回転・削除ハンドルを常に表示（タッチ操作でも使えるように）
   var showH=isSel&&selectedTiles.length===1&&currentTool!=='erase';
   [t.rh,t.rhT,t.dh,t.dhT,t.rsH,t.rsHT].forEach(function(el){if(el&&(showH||el.getAttribute('opacity')==='1'))el.setAttribute('opacity',showH?'1':'0');});
@@ -2191,14 +2206,14 @@ function updateSelBar(){
       resizeBtn='<button onclick="openTileResizeModal()" style="background:rgba(37,99,235,0.35);border:1px solid rgba(37,99,235,0.7);color:#fff;padding:2px 10px;border-radius:10px;cursor:pointer;font-size:10px;font-weight:700;">📐 サイズ変更 '+sizeLabel+'</button> ';
     }
     // 住戸タイルを含むとき: 1階の使い方を選べる
-    var g1Sel='',su=selectedTiles.filter(function(t){return t.type==='unit';});
+    var g1Sel='',su=selectedTiles.filter(function(t){return t.type==='unit'&&_flr(t,99).a===2&&!t._below;});
     if(su.length){var cur=su.every(function(t){return(t.g1||'pass')===(su[0].g1||'pass');})?(su[0].g1||'pass'):'';
       g1Sel='<select onchange="setG1(this.value)" title="住戸（2階以上）の下＝1階を何に使うか。避難通路・駐車台数・共用部面積の計算に反映" style="height:22px;border-radius:10px;border:1px solid rgba(255,255,255,0.6);background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:700;padding:0 4px;margin-right:4px;">'+
         (cur?'':'<option value="" selected>1階：（混在）</option>')+Object.keys(G1_USES).map(function(k){return'<option value="'+k+'" style="color:#111;"'+(k===cur?' selected':'')+'>1階：'+G1_USES[k].label+'</option>';}).join('')+'</select>';}
     var mSel='';if(selectedTiles.length===1&&selectedTiles[0].type==='mechpark'){var mt=selectedTiles[0],mk=(mt.mech&&mt.mech.k)||'free',mn=mechCols(mt)||5;
       var SS='height:22px;border-radius:10px;border:1px solid rgba(255,255,255,0.6);background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:700;padding:0 4px;margin-right:4px;';
       mSel='<select onchange="var a=this.value.split(\':\');setMechSel(a[0],a[1])" style="'+SS+'max-width:230px;color:#fff;">'+mechPresetOptions(mk,mn).replace(/<option /g,'<option style="color:#111;" ')+'</select>'+mechCapOf(mt)+'台 ';}
-    bar.innerHTML=selectedTiles.length+'個選択中 &nbsp;'+g1Sel+mSel+resizeBtn+(lockTxt?'<button onclick="toggleGroup()" style="background:rgba(255,255,255,0.25);border:1px solid rgba(255,255,255,0.6);color:#fff;padding:2px 10px;border-radius:10px;cursor:pointer;font-size:10px;font-weight:700;">'+lockTxt+'</button> ':'')+'<button onclick="deleteSelected()" style="background:rgba(220,38,38,0.45);border:1px solid rgba(220,38,38,0.8);color:#fff;padding:2px 10px;border-radius:10px;cursor:pointer;font-size:10px;font-weight:700;">🗑 削除</button>';
+    bar.innerHTML=selectedTiles.length+'個選択中 &nbsp;'+_flSelHtml()+g1Sel+mSel+resizeBtn+(lockTxt?'<button onclick="toggleGroup()" style="background:rgba(255,255,255,0.25);border:1px solid rgba(255,255,255,0.6);color:#fff;padding:2px 10px;border-radius:10px;cursor:pointer;font-size:10px;font-weight:700;">'+lockTxt+'</button> ':'')+'<button onclick="deleteSelected()" style="background:rgba(220,38,38,0.45);border:1px solid rgba(220,38,38,0.8);color:#fff;padding:2px 10px;border-radius:10px;cursor:pointer;font-size:10px;font-weight:700;">🗑 削除</button>';
   } else {bar.style.display='none';}
 }
 // 選択中タイルがちょうど1つのグループと一致するならそのグループを返す
@@ -2228,7 +2243,7 @@ function setMechSel(k,n){
   if(bad.length)showToast('mech-resize','info','機械式駐車場が'+bad.join('・'),'列数を変えると、タイルは中心を基準に伸び縮みします','ドラッグで位置を直すか、列数を減らしてください（Ctrl+Zで元に戻せます）',6000);
 }
 function setG1(v){
-  if(!G1_USES[v])return;var su=selectedTiles.filter(function(t){return t.type==='unit';});if(!su.length)return;
+  if(!G1_USES[v])return;var su=selectedTiles.filter(function(t){return t.type==='unit'&&_flr(t,99).a===2&&!t._below;});if(!su.length)return;
   saveTileHistory();su.forEach(function(t){if(v==='pass')delete t.g1;else t.g1=v;reposTile(t);});
   updateMetrics();updateSelBar();
 }
@@ -2262,7 +2277,7 @@ function saveFavorite(){
         type:t.type, rot:t.rot,
         dx:t.cx-cx0, dy:t.cy-cy0,
         rW:t.rW||null,
-        customW:t.customW||null, customD:t.customD||null, g1:t.g1||null, mech:t.mech||null,
+        customW:t.customW||null, customD:t.customD||null, g1:t.g1||null, fl:t.fl?{a:t.fl.a,b:t.fl.b}:null, mech:t.mech||null,
         freeConfig:t.freeConfig?{name:t.freeConfig.name,w:t.freeConfig.w,d:t.freeConfig.d,bldg:!!t.freeConfig.bldg}:null
       };
     })
@@ -2334,6 +2349,7 @@ function placeFavorite(cx,cy){
     if(td.customW)t.customW=td.customW;
     if(td.customD)t.customD=td.customD;
     if(td.g1&&G1_USES[td.g1])t.g1=td.g1;
+    t.fl=_readFl(td.type,td.fl);
     _restoreMech(t,td);
     reposTile(t);
     if(tmp)freeConfig=tmp;
@@ -2451,7 +2467,7 @@ function dissolveAllGroups(){
 }
 // グループ内タイルをクリックしたとき→グループ全体を選択
 function selectGroup(groupId){
-  var gTiles=getTilesInGroup(groupId);
+  var gTiles=getTilesInGroup(groupId).filter(function(t){return !t._hid;});
   if(gTiles.length===0)return;
   selectedTiles=gTiles.slice();
   selectedTile=gTiles[0];
@@ -2461,12 +2477,13 @@ function selectGroup(groupId){
 }
 
 var _pasteCount=0;
-function doCopy(){if(selectedTiles.length===0){alert('先にタイルを選択してください');return;}copiedTiles=selectedTiles.map(function(t){return{type:t.type,rot:t.rot,cx:t.cx,cy:t.cy,freeConfig:t.freeConfig?{name:t.freeConfig.name,w:t.freeConfig.w,d:t.freeConfig.d,bldg:!!t.freeConfig.bldg}:null,rW:t.rW,customW:t.customW,customD:t.customD,g1:t.g1||null,mech:t.mech||null};});_pasteCount=0;document.getElementById('hud-extra').textContent=copiedTiles.length+'個コピー済み';}
+function doCopy(){if(selectedTiles.length===0){alert('先にタイルを選択してください');return;}copiedTiles=selectedTiles.map(function(t){return{type:t.type,rot:t.rot,cx:t.cx,cy:t.cy,freeConfig:t.freeConfig?{name:t.freeConfig.name,w:t.freeConfig.w,d:t.freeConfig.d,bldg:!!t.freeConfig.bldg}:null,rW:t.rW,customW:t.customW,customD:t.customD,g1:t.g1||null,fl:t.fl?{a:t.fl.a,b:t.fl.b}:null,mech:t.mech||null};});_pasteCount=0;copiedView=floorView;document.getElementById('hud-extra').textContent=copiedTiles.length+'個コピー済み';}
 function doPaste(){
   if(copiedTiles.length===0){alert('先にタイルをコピーしてください');return;}
   saveTileHistory();selectedTiles=[];_pasteCount++;
-  var off=20*_pasteCount/canvasZoom; // 貼り付けるたびに少しずつずらす
-  copiedTiles.forEach(function(c){var tmp=null;if(c.freeConfig){tmp=freeConfig;freeConfig=c.freeConfig;}var t=createTileInternal(c.cx+off,c.cy+off,c.type,c.rot);if(c.rW!==undefined&&c.rW!==null)t.rW=c.rW;if(c.customW!==undefined&&c.customW!==null)t.customW=c.customW;if(c.customD!==undefined&&c.customD!==null)t.customD=c.customD;if(c.g1)t.g1=c.g1;_restoreMech(t,c);if(tmp)freeConfig=tmp;selectedTiles.push(t);reposTile(t);});
+  var other=floorView>1&&copiedView!==floorView,off=other?0:20*_pasteCount/canvasZoom; // 別の階に貼るときは同じ位置に
+  //  // 貼り付けるたびに少しずつずらす
+  copiedTiles.forEach(function(c){var tmp=null;if(c.freeConfig){tmp=freeConfig;freeConfig=c.freeConfig;}var t=createTileInternal(c.cx+off,c.cy+off,c.type,c.rot);if(c.rW!==undefined&&c.rW!==null)t.rW=c.rW;if(c.customW!==undefined&&c.customW!==null)t.customW=c.customW;if(c.customD!==undefined&&c.customD!==null)t.customD=c.customD;if(c.g1)t.g1=c.g1;t.fl=(floorView>1&&FLR_PLAN[c.type])?_newFl(c.type):(c.fl?{a:c.fl.a,b:c.fl.b}:null);_restoreMech(t,c);if(tmp)freeConfig=tmp;selectedTiles.push(t);reposTile(t);});
   selectedTile=selectedTiles.length===1?selectedTiles[0]:null;
   tiles.forEach(reposTile);updateMetrics();updateSelBar();
 }
@@ -2534,7 +2551,7 @@ document.addEventListener('keydown',function(e){
   }
   if(mod&&isK('v')){if(copiedTiles.length>0){e.preventDefault();doPaste();}return;}
   if(!mod&&!e.altKey&&isK('r')&&selectedTiles.length>0){e.preventDefault();rotateSelection(e.shiftKey?15:90);return;}
-  if(mod&&isK('a')){e.preventDefault();selectedTiles=tiles.slice();selectedTile=null;tiles.forEach(reposTile);updateSelBar();return;}
+  if(mod&&isK('a')){e.preventDefault();selectedTiles=tiles.filter(function(t){return !t._hid;});selectedTile=null;tiles.forEach(reposTile);updateSelBar();return;}
   // ツール切替・表示ショートカット（修飾キーなし。全角入力でも効くようにキー位置で判定）
   if(!mod&&!e.altKey){
     var digit=code.indexOf('Digit')===0?code.slice(5):(code.indexOf('Numpad')===0&&code.length===7?code.slice(6):null);
@@ -2571,6 +2588,7 @@ function setTool(t){
   if(t==='pan'||!t){exitAllModes();_syncMobTool(null);return;}
   exitAllModes();_syncMobTool(t);
   currentTool=t;
+  _floorViewForTool(t);
   measureMode=(t==='measure');
   guideMode=(t==='guide');
   // 配置ツールを選んだら選択を解除（角度変更が既存タイルに及ばないように）
@@ -3041,6 +3059,189 @@ function _composeExport(cb){
 // 法規計算エンジン（建蔽率・容積率・道路/北側/隣地斜線・絶対高さ）
 // ══════════════════════════════════════════
 // 駐輪場の台数の目安（1台あたり約1.2㎡：幅0.6m×奥行1.9m＋出し入れの余裕）
+// ══════════════════════════════════════════
+// 階ごとのプラン: タイルに「何階〜何階にあるか」(fl={a,b}、b=null は最上階まで) を持たせる
+//  fl がないタイルは従来どおり（住戸・廊下・バルコニー＝2階〜最上階、階段・EV＝全階、それ以外＝1階）
+// ══════════════════════════════════════════
+var FLR_MIN={unit:2,corridor:2,balcony:2,stair:1,elev:1,entrance:1}; // 階を選べるタイルと、選べる一番下の階
+var FLR_PLAN={unit:1,corridor:1,balcony:1}; // 「階を分ける」で別プランになるタイル（階段・EVは上下に通すので分けない）
+var floorView=0; // 0＝全階を重ねる、n＝n階を表示
+var _flrFormOpen=false,copiedView=0,_fbMin=window.innerWidth<=768; // スマホでは、たたんだ状態から始める
+function _curF(){var e=document.getElementById('floors-input');return Math.max(2,Math.min(60,parseInt(e&&e.value)||10));}
+// その階数の建物で、タイルがある階 {a,b}。b<a なら存在しない（階数より上に置いたタイル）
+function _flr(t,F){
+  var m=FLR_MIN[t.type];if(m===undefined)return{a:1,b:1};
+  if(t.fl)return{a:t.fl.a,b:Math.min(F,t.fl.b==null?F:t.fl.b)};
+  return t.type==='entrance'?{a:1,b:1}:{a:m,b:F};
+}
+function _flrOk(t,F){var r=_flr(t,F);return r.b>=r.a;}
+function _flrHit(p,q){return p.a<=q.b&&q.a<=p.b;}
+function _normFl(type,a,b){ // 既定と同じなら null（保存データを増やさない）
+  var m=FLR_MIN[type];if(m===undefined)return null;
+  if(type==='entrance')return b!=null&&b>1?{a:1,b:b}:null;
+  a=Math.max(m,a);return(a===m&&b==null)?null:{a:a,b:b==null?null:Math.max(a,b)};
+}
+function _readFl(type,fl){if(!fl||!isFinite(fl.a))return null;var a=Math.max(1,Math.min(60,Math.round(fl.a))),b=fl.b==null||!isFinite(fl.b)?null:Math.max(a,Math.min(60,Math.round(fl.b)));return _normFl(type,a,b);}
+function _fName(a,b){return a===b?a+'F':a+'〜'+b+'F';}
+function _flLabel(t){if(!t.fl)return'';var F=_curF(),r=_flr(t,F);return r.b<r.a?t.fl.a+'F〜（階数より上）':_fName(r.a,r.b);}
+// 同じプランが続く階のまとまり（2階から上）
+function _floorSegs(list,F){
+  var cut={2:1};list.forEach(function(t){if(FLR_MIN[t.type]===undefined||!t.fl)return;var r=_flr(t,F);if(r.b<r.a)return;[r.a,r.b+1].forEach(function(x){if(x>=2&&x<=F)cut[x]=1;});});
+  var ks=Object.keys(cut).map(Number).sort(function(x,y){return x-y;});
+  return ks.map(function(a,i){return{a:a,b:i+1<ks.length?ks[i+1]-1:F};});
+}
+function _segOf(f,segs){for(var i=0;i<segs.length;i++)if(f>=segs[i].a&&f<=segs[i].b)return segs[i];return null;}
+function _mainSeg(segs){return segs.reduce(function(m,s){return(s.b-s.a)>(m.b-m.a)?s:m;},segs[0]);}
+// 新しく置くタイルの階: 上の階のプランを表示中なら、その階だけに置く
+function _newFl(type){
+  if(!FLR_PLAN[type]||floorView<2)return null;
+  var F=_curF(),s=_segOf(floorView,_floorSegs(tiles,F));return s?_normFl(type,s.a,s.b>=F?null:s.b):null;
+}
+// 建築面積＝真上から見た外形の面積。階が違って重なるタイルを二重に数えない
+function _unionArea(polys){
+  var xs=[];polys.forEach(function(P){P.forEach(function(p){xs.push(p.x);});});
+  for(var i=0;i<polys.length;i++)for(var j=i+1;j<polys.length;j++)for(var m=0;m<4;m++)for(var n=0;n<4;n++){
+    var a=polys[i][m],b=polys[i][(m+1)%4],c=polys[j][n],d=polys[j][(n+1)%4],D=(b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x);if(Math.abs(D)<1e-9)continue;
+    var s=((c.x-a.x)*(d.y-c.y)-(c.y-a.y)*(d.x-c.x))/D,u=((c.x-a.x)*(b.y-a.y)-(c.y-a.y)*(b.x-a.x))/D;if(s>=0&&s<=1&&u>=0&&u<=1)xs.push(a.x+s*(b.x-a.x));}
+  xs.sort(function(p,q){return p-q;});var A=0;
+  for(var k=0;k<xs.length-1;k++){var w=xs[k+1]-xs[k];if(w<1e-7)continue;var x=(xs[k]+xs[k+1])/2,iv=[];
+    polys.forEach(function(P){var lo=1e18,hi=-1e18;for(var e=0;e<4;e++){var p=P[e],q=P[(e+1)%4];if((p.x>x)!==(q.x>x)){var y=p.y+(x-p.x)*(q.y-p.y)/(q.x-p.x);lo=Math.min(lo,y);hi=Math.max(hi,y);}}if(hi>lo)iv.push([lo,hi]);});
+    iv.sort(function(p,q){return p[0]-q[0];});var end=-1e18,L=0;iv.forEach(function(v){if(v[1]>end){L+=v[1]-Math.max(end,v[0]);end=v[1];}});A+=L*w;}
+  return A;
+}
+function _bldgArea(list){
+  var bl=list.filter(function(t){return BLDG_TYPES[t.type];}),n=bl.length,A=0;if(!n)return 0;
+  function own(t){return t.type==='balcony'?Math.max(0,t.d-1)*t.w:t.w*t.d;}
+  var S=ppm>0?ppm:1,C=bl.map(function(t){return _rectCorners(t.cx/S,t.cy/S,t.w,t.d,t.rot||0);}),R=bl.map(function(t){return Math.hypot(t.w,t.d)/2;}),par=bl.map(function(_,i){return i;});
+  function f(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i];}return i;}
+  for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){if(Math.hypot(bl[i].cx-bl[j].cx,bl[i].cy-bl[j].cy)/S>R[i]+R[j])continue;if(f(i)!==f(j)&&_convexOverlap(C[i],C[j],0.02))par[f(i)]=f(j);}
+  var g={};bl.forEach(function(t,i){var r=f(i);(g[r]=g[r]||[]).push(i);});
+  Object.keys(g).forEach(function(k){var ix=g[k];if(ix.length===1){A+=own(bl[ix[0]]);return;}
+    var base=ix.filter(function(i){return bl[i].type!=='balcony';}),P=base.map(function(i){return C[i];}),u=P.length?_unionArea(P):0;A+=u;
+    // バルコニーは先端1mを除く。ほかの部分と重なる分は、すでに数えた割合だけ引く
+    ix.forEach(function(i){if(bl[i].type!=='balcony')return;var full=bl[i].w*bl[i].d;P.push(C[i]);var u2=_unionArea(P);if(full>0)A+=own(bl[i])*Math.max(0,Math.min(1,(u2-u)/full));u=u2;});});
+  return A;
+}
+// 階のまとまりごとの戸数・面積（1フロアあたり）
+function _floorTable(list,F){
+  return _floorSegs(list,F).map(function(s){var o={a:s.a,b:s.b,n:s.b-s.a+1,units:0,senyu:0,corr:0,stair:0,ev:0,balc:0};
+    list.forEach(function(t){var r=_flr(t,F);if(r.a>s.a||r.b<s.a)return;var A=t.w*t.d;
+      if(t.type==='unit'){o.units++;o.senyu+=A;}else if(t.type==='corridor')o.corr+=A;else if(t.type==='stair')o.stair+=A;else if(t.type==='elev')o.ev+=A;else if(t.type==='balcony')o.balc+=A;});
+    return o;});
+}
+
+// ── 画面: 階の切り替え（右の縦の一覧）──
+function setFloorView(f,quiet){
+  floorView=f>0?Math.min(_curF(),f):0;_flrFormOpen=false;
+  applyFloorView();renderFloorBar();updateSelBar();
+  if(!quiet)document.getElementById('hud-extra').textContent=floorView?(floorView===1?'1階を表示中':'選んだ階だけを表示中（点線は下の階）'):'全階を重ねて表示中';
+}
+// 住戸の真下に1階だけのタイルがあるか（あれば「1階の使い方」はそのタイルで決まる）
+function _markBelow(){
+  var lows=tiles.filter(function(t){return FLR_MIN[t.type]===undefined||t.type==='entrance';}).filter(function(t){return t.type!=='driveway'&&t.type!=='garden';});
+  tiles.forEach(function(t){if(t.type!=='unit')return;var nm=null;
+    lows.some(function(o){var d=getTileDef(o),r=-(o.rot||0)*Math.PI/180,x=t.cx-o.cx,y=t.cy-o.cy;if(Math.abs(x*Math.cos(r)-y*Math.sin(r))<=d.w*ppm/2&&Math.abs(x*Math.sin(r)+y*Math.cos(r))<=d.d*ppm/2){nm=d.label;return true;}return false;});
+    if((t._below||null)!==nm){t._below=nm;reposTile(t);}});
+}
+function applyFloorView(){
+  var F=_curF(),f=floorView=Math.min(floorView,F);clearEl(floorG);
+  tiles.forEach(function(t){var r=_flr(t,F);t._hid=f>0&&!(f>=r.a&&f<=r.b);t.g.style.display=t._hid?'none':'';});
+  var keep=selectedTiles.filter(function(t){return !t._hid;});
+  if(keep.length!==selectedTiles.length){selectedTiles=keep;selectedTile=keep.length===1?keep[0]:null;tiles.forEach(reposTile);updateSelBar();}
+  if(!f)return;
+  // 位置合わせ用の点線: 2階以上では1つ下の階、1階では2階の外形
+  var gf=f===1?2:f-1,z=1/(canvasZoom||1);
+  tiles.forEach(function(t){var r=_flr(t,F);t._ghost=t._hid&&gf>=r.a&&gf<=r.b;if(!t._ghost)return;
+    var d=getTileDef(t),w=d.w*ppm,h=d.d*ppm,g=mkS('g',{transform:'translate('+t.cx+','+t.cy+') rotate('+t.rot+')','pointer-events':'none'});
+    g.appendChild(mkS('rect',{x:-w/2,y:-h/2,width:w,height:h,fill:'rgba(100,116,139,0.05)',stroke:'#64748b','stroke-width':1.2*z,'stroke-dasharray':(5*z)+','+(4*z)}));
+    var nm=t.type==='unit'?(f===1&&t.g1&&t.g1!=='pass'&&!t._below?'1F '+G1_USES[t.g1].short:''):(t.type==='entrance'||t.type==='unit1f'?d.label:'');
+    if(nm&&document.getElementById('show-label').checked){var fs=Math.max(8,Math.min(13,Math.min(w,h)/5)),rn=((t.rot%360)+360)%360,tx=mkS('text',{x:0,y:0,'text-anchor':'middle','dominant-baseline':'middle',fill:'#64748b','font-size':fs,'font-weight':'700','font-family':'sans-serif'});if(rn>90.5&&rn<269.5)tx.setAttribute('transform','rotate(180)');tx.textContent=(gf>=1&&f===2&&nm.indexOf('1F')<0?'1F ':'')+nm;g.appendChild(tx);}
+    floorG.appendChild(g);});
+}
+function renderFloorBar(){
+  var box=document.getElementById('floor-bar');if(!box)return;
+  var any=tiles.some(function(t){return FLR_MIN[t.type]!==undefined;});if(!any){box.style.display='none';if(floorView){floorView=0;applyFloorView();}return;}
+  box.style.display='';
+  var F=_curF(),L=_tileListFromTiles(tiles),T=_floorTable(L,F),cur=floorView>1?_segOf(floorView,T):null,u1=L.filter(function(t){return t.type==='unit1f'||(t.type==='unit'&&t.g1==='unit1f');}).length;
+  var over=tiles.filter(function(t){return !_flrOk(t,F);}).length;
+  function b(on,f,l,s,ti){return'<button class="fb-b'+(on?' on':'')+'" onclick="setFloorView('+f+')" title="'+ti+'"><b>'+l+'</b><span>'+s+'</span></button>';}
+  if(_fbMin&&!_flrFormOpen){box.innerHTML='<button class="fb-b" onclick="_fbMin=false;renderFloorBar()" title="階の一覧を開く"><b>'+(floorView===1?'1F':cur?_fName(cur.a,cur.b):'全階')+'</b><span>階 ▾</span></button>';box.classList.add('min');return;}
+  box.classList.remove('min');
+  var h='<button class="fb-t" onclick="_fbMin=true;renderFloorBar()" title="たたむ">表示する階<span>▴</span></button>'+b(!floorView,0,'全階','重ねる','全部の階を重ねて表示');
+  T.slice().reverse().forEach(function(s){h+=b(cur&&cur.a===s.a,s.a,_fName(s.a,s.b),s.units+'戸'+(s.n>1?'×'+s.n:''),_fName(s.a,s.b)+'：1フロア'+s.units+'戸・計'+s.units*s.n+'戸');});
+  h+=b(floorView===1,1,'1F',u1?u1+'戸':'配置図','1階（駐車場・エントランスなど）');
+  if(over)h+='<div class="fb-w">⚠ '+over+'枚は階数（'+F+'F）より上のため、数えていません</div>';
+  if(cur&&cur.a>2)h+='<button class="fb-a" onclick="mergeFloors()" title="この階だけの変更をやめて、すぐ下の階と同じプランに戻します">下の階に合わせる</button>';
+  if(!_flrFormOpen)h+='<button class="fb-a pri" onclick="openFloorSplit()" title="上の階で戸数が減る、2階だけ部屋がない、などのとき">＋ 階を分ける</button>';
+  else{
+    var a0=cur&&cur.n>1?cur.b:F,o1='',o2='<option value="">最上階</option>';for(var i=2;i<=F;i++)o1+='<option value="'+i+'"'+(i===a0?' selected':'')+'>'+i+'階</option>';for(var j=F-1;j>=2;j--)o2+='<option value="'+j+'">'+j+'階</option>';
+    h+='<div class="fb-f">別プランにする階<div><select id="fb-from" aria-label="何階から">'+o1+'</select>〜<select id="fb-to" aria-label="何階まで">'+o2+'</select></div><button class="fb-a pri" onclick="splitFloors()">分ける</button><button class="fb-a" onclick="_flrFormOpen=false;renderFloorBar()">やめる</button></div>';}
+  box.innerHTML=h;
+}
+function openFloorSplit(){if(!tiles.some(function(t){return FLR_PLAN[t.type];})){alert('先に住戸を置いてください');return;}_flrFormOpen=true;renderFloorBar();}
+function _tileCopyData(t){return{type:t.type,cx:t.cx,cy:t.cy,rot:t.rot,rW:t.rW,customW:t.customW,customD:t.customD,g1:t.g1||null,autoGen:!!t.autoGen};}
+function splitFloors(from,to){
+  var F=_curF();
+  if(from===undefined){from=parseInt(document.getElementById('fb-from').value);var tv=document.getElementById('fb-to').value;to=tv?parseInt(tv):null;}
+  var a=Math.max(2,from),b=to==null?F:Math.min(F,to);if(b<a){alert('「何階まで」は「何階から」以上にしてください');return;}
+  var src=tiles.filter(function(t){return FLR_PLAN[t.type]&&_flrHit(_flr(t,F),{a:a,b:b});}),cut=src.filter(function(t){var r=_flr(t,F);return r.a<a||r.b>b;});
+  if(!cut.length){setFloorView(a);showToast('floor-split','info',_fName(a,b)+'は、もう別プランです','そのまま住戸の削除・追加・サイズ変更ができます','',4000);return;}
+  saveTileHistory();
+  cut.forEach(function(t){
+    var r=_flr(t,F),open=!t.fl||t.fl.b==null,topB=open?null:t.fl.b,parts=[];
+    if(r.a<a)parts.push([r.a,a-1]);
+    parts.push([Math.max(a,r.a),r.b>b?b:(r.b===F&&open?null:(b<r.b?b:topB))]);
+    if(r.b>b)parts.push([b+1,topB]);
+    var d=_tileCopyData(t);t.fl=_normFl(t.type,parts[0][0],parts[0][1]);reposTile(t);
+    parts.slice(1).forEach(function(p){var n=createTileInternal(d.cx,d.cy,d.type,d.rot);if(d.rW!=null)n.rW=d.rW;if(d.customW!=null)n.customW=d.customW;if(d.customD!=null)n.customD=d.customD;if(d.autoGen)n.autoGen=true;n.fl=_normFl(d.type,p[0],p[1]);reposTile(n);});
+  });
+  selectedTiles=[];selectedTile=null;_flrFormOpen=false;floorView=a;updateMetrics();updateSelBar();
+  showToast('floor-split','ok',_fName(a,b)+'を別プランにしました','いまは下の階と同じ配置です。この表示のまま住戸を消す・足す・広げると、'+_fName(a,b)+'だけが変わります','',7000);
+}
+function mergeFloors(){
+  var F=_curF(),S=_floorSegs(tiles,F),s=_segOf(floorView,S);if(!s||s.a<=2)return;
+  if(!confirm(_fName(s.a,s.b)+'のプランを消して、すぐ下の階と同じに戻します。よろしいですか？'))return;
+  saveTileHistory();var nb=s.b>=F?null:s.b;
+  tiles.slice().forEach(function(t){if(FLR_MIN[t.type]===undefined||t.type==='entrance')return;var r=_flr(t,F);if(r.b<r.a)return;
+    if(r.a===s.a&&r.b<=s.b){t.g.remove();var p=document.getElementById('HP'+t.id);if(p)p.remove();tiles=tiles.filter(function(x){return x!==t;});}
+    else if(r.a===s.a){t.fl=_normFl(t.type,s.b+1,t.fl?t.fl.b:null);reposTile(t);}
+    else if(r.b===s.a-1){t.fl=_normFl(t.type,r.a,nb);reposTile(t);}});
+  groups=groups.map(function(g){g.tileIds=g.tileIds.filter(function(id){return tiles.some(function(t){return t.id===id;});});return g;}).filter(function(g){return g.tileIds.length>=2;});
+  selectedTiles=[];selectedTile=null;floorView=s.a-1;updateMetrics();updateSelBar();
+}
+// 選んだタイルが「何階〜何階」にあるか（選択バー）
+function _flSelHtml(){
+  if(!selectedTiles.length||!selectedTiles.every(function(t){return FLR_MIN[t.type]!==undefined;}))return'';
+  var F=_curF(),SS='height:22px;border-radius:10px;border:1px solid rgba(255,255,255,0.6);background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:700;padding:0 4px;',t0=selectedTiles[0];
+  function same(fn){var v=fn(t0);return selectedTiles.every(function(t){return fn(t)===v;})?v:undefined;}
+  function op(v,l,s){return'<option value="'+v+'" style="color:#111;"'+(s?' selected':'')+'>'+l+'</option>';}
+  if(selectedTiles.every(function(t){return t.type==='entrance';})){var e=same(function(t){return(t.fl&&t.fl.b)||1;}),h='<select onchange="setFl(null,this.value)" title="2階分以上にすると、その上の住戸は上の階からになります" style="'+SS+'margin-right:4px;">'+(e===undefined?op('','天井：（混在）',1):'');for(var i=1;i<=Math.min(4,F);i++)h+=op(i,i===1?'天井：1階分':'天井：吹抜け '+i+'階分',i===e);return h+'</select>';}
+  if(selectedTiles.some(function(t){return t.type==='entrance';}))return'';
+  var mn=Math.max.apply(null,selectedTiles.map(function(t){return FLR_MIN[t.type];})),a=same(function(t){return t.fl?t.fl.a:FLR_MIN[t.type];}),b=same(function(t){return t.fl&&t.fl.b!=null?t.fl.b:0;});
+  var h1=a===undefined?op('','混在',1):'',h2=b===undefined?op('','混在',1):'';
+  for(var j=mn;j<=Math.max(F,a||0);j++)h1+=op(j,j+'階',j===a);h2+=op('top','最上階',b===0);for(var k=Math.max(F-1,b||0);k>=mn;k--)h2+=op(k,k+'階',k===b);
+  return'<span style="font-size:10px;">階：</span><select aria-label="何階から" onchange="setFl(this.value,null)" style="'+SS+'">'+h1+'</select>〜<select aria-label="何階まで" onchange="setFl(null,this.value)" style="'+SS+'margin-right:4px;">'+h2+'</select>';
+}
+function setFl(a,b){
+  if(a===''||b==='')return;saveTileHistory();var F=_curF(),bad=0;
+  selectedTiles.forEach(function(t){var ca=t.fl?t.fl.a:FLR_MIN[t.type],cb=t.fl?t.fl.b:null;
+    if(a!=null){ca=parseInt(a);if(cb!=null&&cb<ca)cb=ca;}if(b!=null){cb=b==='top'?null:parseInt(b);if(cb!=null&&cb<ca)ca=cb;}
+    t.fl=_normFl(t.type,ca,cb);});
+  selectedTiles.forEach(function(t){reposTile(t);if(checkOverlap(t.cx,t.cy,t.type,t.rot||0,t))bad++;});
+  if(floorView&&selectedTiles.length&&!selectedTiles.some(function(t){var r=_flr(t,F);return floorView>=r.a&&floorView<=r.b;}))floorView=Math.max(1,_flr(selectedTiles[0],F).a);
+  updateMetrics();updateSelBar();
+  if(bad)showToast('fl-overlap','warn','同じ階で、ほかのタイルと重なっています',bad+'枚','階の範囲か位置を直してください（Ctrl+Zで元に戻せます）',6000);
+}
+// 道具に合わせて表示する階を切り替える（1階専用の道具を上の階で使わない）
+function _floorViewForTool(t){
+  var F1={park:1,driveway:1,mechpark:1,garden:1,entrance:1,free:1,unit1f:1,bike:1,trash:1};
+  if(!floorView){ // 全階を重ねた表示では、別の階のタイルが邪魔をして置けないので、置く階の表示に切り替える
+    if(FLR_PLAN[t]&&tiles.some(function(x){return F1[x.type];}))setFloorView(2);
+    else if(F1[t]&&tiles.some(function(x){return FLR_PLAN[x.type];}))setFloorView(1);
+    return;}
+  if(floorView>1&&F1[t])setFloorView(1);else if(floorView===1&&FLR_PLAN[t])setFloorView(2);
+}
+
 function bikeCap(area){return Math.floor(area/1.2+1e-6);}
 // 住戸タイル（2階以上）の下＝1階の使い方。pass＝通り抜けできるピロティ（初期値）
 var G1_USES={pass:{label:'通路（ピロティ）',short:'通路',block:false},park:{label:'駐車場（ピロティ・1台）',short:'駐車場',block:true,cars:1},park2:{label:'駐車場（ピロティ・2台）',short:'駐車場',block:true,cars:2},entrance:{label:'エントランス',short:'エントランス',block:true},
@@ -3123,7 +3324,7 @@ function _roadEdges(){
 // フリータイルで「建物として扱う」をONにしたもの（管理棟・集会所・物置など）は freeB として扱う
 function _ttype(t){return t.type==='free'&&t.freeConfig&&t.freeConfig.bldg?'freeB':t.type;}
 function _tileListFromTiles(src){
-  return src.map(function(t){var d=getTileDef(t);return{type:_ttype(t),cx:t.cx,cy:t.cy,rot:t.rot||0,w:d.w,d:d.d,autoGen:!!t.autoGen,g1:t.type==='unit'?(t.g1||'pass'):null,mcap:t.type==='mechpark'?mechCapOf(t):0};});
+  return src.map(function(t){var d=getTileDef(t);return{type:_ttype(t),cx:t.cx,cy:t.cy,rot:t.rot||0,w:d.w,d:d.d,autoGen:!!t.autoGen,g1:t.type==='unit'?((_flr(t,99).a>2||t._below)?'pass':(t.g1||'pass')):null,mcap:t.type==='mechpark'?mechCapOf(t):0,fl:t.fl||null};});
 }
 // 建物タイルから各境界までの最短距離(m)。建物タイルがなければnull
 // 建物の高い部分（2階以上まである部分）。1階だけの部分（1F住戸・エントランス）と駐輪場・ゴミ置場は低い部分
@@ -3146,20 +3347,25 @@ function _roadWEff(list,P){
     if(ok){eff[k]=A;applied.push(k);}});
   return{eff:eff,applied:applied,A:A};
 }
-function _bldgDistances(list){
+function _bldgDistances(list,floors,floorH){
+  floors=floors||_curF();floorH=floorH||3;list=list.filter(function(t){return _flrOk(t,floors);});
+  // 最上階まである部分だけを「高い部分」とし、途中の階で終わる部分は自分の高さで判定する
+  function isTall(t){return TALL_TYPES[t.type]&&_flr(t,floors).b>=floors;}
+  function lowH(t){return FLR_MIN[t.type]!==undefined?_flr(t,floors).b*floorH:0;}
   var out={road:null,north:null,neighbor:null,hasBldg:false};
   if(!polyDone||polyPts.length<3||!(ppm>0))return out;
   var roads=_roadEdges(),rmap={};roads.forEach(function(i){rmap[i]=1;});
   var bl=list.filter(function(t){return BLDG_TYPES[t.type];});
   if(!bl.length)return out;
   out.hasBldg=true;out.roadPer={};out.roadTall={};out.roadLow={};
-  var mR=1e18,mN=1e18,mB=1e18,mNT=1e18,mBT=1e18,mBW=1e18,hasNb=false,hasTall=bl.some(function(t){return TALL_TYPES[t.type];});
+  var mR=1e18,mN=1e18,mB=1e18,mNT=1e18,mBT=1e18,mBW=1e18,hasNb=false,hasTall=bl.some(isTall);
+  out.lowNb=[];
   bl.forEach(function(t){
-    var C=_rectCorners(t.cx,t.cy,t.w*ppm,t.d*ppm,t.rot),tall=!hasTall||TALL_TYPES[t.type];
+    var C=_rectCorners(t.cx,t.cy,t.w*ppm,t.d*ppm,t.rot),tall=!hasTall||isTall(t);
     for(var i=0;i<polyPts.length;i++){
       var d=_rectEdgeDist(C,i);
-      if(rmap[i]){if(_reliefExempt(t,i))out.exempt=(out.exempt||0)+1;else{if(d<mR)mR=d;if(!(out.roadPer[i]<=d))out.roadPer[i]=d;if(tall){if(!(out.roadTall[i]<=d))out.roadTall[i]=d;}else(out.roadLow[i]=out.roadLow[i]||[]).push({d:d,type:t.type});}}
-      else{hasNb=true;if(d<mB)mB=d;if(tall&&d<mBT)mBT=d;if(t.type!=='balcony'&&d<mBW)mBW=d;}
+      if(rmap[i]){if(_reliefExempt(t,i))out.exempt=(out.exempt||0)+1;else{if(d<mR)mR=d;if(!(out.roadPer[i]<=d))out.roadPer[i]=d;if(tall){if(!(out.roadTall[i]<=d))out.roadTall[i]=d;}else(out.roadLow[i]=out.roadLow[i]||[]).push({d:d,type:t.type,h:lowH(t)});}}
+      else{hasNb=true;if(!tall&&TALL_TYPES[t.type])out.lowNb.push({d:d/ppm,h:lowH(t)});if(d<mB)mB=d;if(tall&&d<mBT)mBT=d;if(t.type!=='balcony'&&d<mBW)mBW=d;}
       if(i===northEdge){if(d<mN)mN=d;if(tall&&d<mNT)mNT=d;}
     }
   });
@@ -3169,12 +3375,14 @@ function _bldgDistances(list){
   if(northEdge>=0&&northEdge<polyPts.length){out.north=mNT/ppm;out.northAll=mN/ppm;}
   if(hasNb){out.neighbor=mB/ppm;out.nbSlant=mBT/ppm;if(mBW<1e17)out.nbWall=mBW/ppm;}
   out.hasTall=hasTall;
-  if(hasTall&&northEdge>=0&&northEdge<polyPts.length){out.lowNorth=[];bl.forEach(function(t){if(TALL_TYPES[t.type])return;var C=_rectCorners(t.cx,t.cy,t.w*ppm,t.d*ppm,t.rot);out.lowNorth.push({d:_rectEdgeDist(C,northEdge)/ppm,type:t.type});});}
+  if(hasTall&&northEdge>=0&&northEdge<polyPts.length){out.lowNorth=[];bl.forEach(function(t){if(isTall(t))return;var C=_rectCorners(t.cx,t.cy,t.w*ppm,t.d*ppm,t.rot);out.lowNorth.push({d:_rectEdgeDist(C,northEdge)/ppm,type:t.type,h:lowH(t)});});}
   return out;
 }
 // 任意のタイル一覧を、指定階数で評価する（画面表示とA/B案比較の両方で使う純粋関数）
 function evalLayout(list,floors,P){
   P=P||getLegalParams();
+  var list0=list;list=list.filter(function(t){return _flrOk(t,floors);});
+  var custom=list.some(function(t){return t.fl&&t.type!=='entrance';}),FT=_floorTable(list,floors),mF=FT.reduce(function(m,x){return x.n>m.n?x:m;},FT[0]);
   var resFloors=floors-1,floorH=P.floorH,H=floors*floorH;
   var bA=0,u=0,u1f=0,p=0,mech=0,farRes=0,farOne=0,farAll=0;
   var bikeT=0,trashT=0,corrA=0,stairA=0,evA=0,entA=0,balcA=0,pil={park:0,parkSpans:0,entrance:0,bike:0,trash:0,unit1f:0,common:0,pass:0},comA=0,farEx=0;
@@ -3190,28 +3398,30 @@ function evalLayout(list,floors,P){
       else if(t.g1==='trash')pil.trash+=aa;
     }else if(t.type==='unit')pil.pass++;
     if(t.type==='bike')bikeT+=aa;else if(t.type==='trash')trashT+=aa;else if(t.type==='freeB'){comA+=aa;farEx+=aa;}
-    if(t.type==='corridor')corrA+=aa;else if(t.type==='stair')stairA+=aa;else if(t.type==='elev')evA+=aa;else if(t.type==='entrance')entA+=aa;else if(t.type==='balcony')balcA+=aa;
+    var fr=_flr(t,floors),nf=fr.b-fr.a+1; // このタイルがある階の数
+    if(t.type==='corridor')corrA+=aa*nf;else if(t.type==='stair')stairA+=aa*nf;else if(t.type==='elev')evA+=aa*nf;else if(t.type==='entrance')entA+=aa;else if(t.type==='balcony')balcA+=aa*nf; // 全階の合計
     var def=DEFS[t.type]||{},a=t.w*t.d;
-    // 建築面積: 住戸・エントランス・廊下・階段・EVは全面、バルコニーは先端1mを超える部分（令2条1項2号）
-    if(t.type==='balcony')bA+=Math.max(0,t.d-1)*t.w;
-    else if(BLDG_TYPES[t.type])bA+=a;
     if(t.type==='park')p++;
     if(t.type==='mechpark'){mech++;p+=(t.mcap>0?t.mcap:P.mechCap);}
-    if(t.type==='unit')u++;
+    if(t.type==='unit')u+=nf;
     if(t.type==='unit1f')u1f++;
     if(def.far){
-      if(def.floors==='res')farRes+=a;
+      if(def.floors==='res')farRes+=a*nf;
       else if(def.floors==='one')farOne+=a;
       else if(def.floors==='all')farAll+=a;
     }
   });
-  var gfa=farRes*resFloors+farOne+farAll*floors,gfaFar=gfa+farEx; // gfaFar=容積対象の床面積
-  var units=u*resFloors+u1f;
+  // 建築面積: 住戸・エントランス・廊下・階段・EVは全面、バルコニーは先端1mを超える部分（令2条1項2号）。上下の階で重なる部分は1回だけ数える
+  bA=_bldgArea(list);
+  var gfa=farRes+farOne+farAll*floors,gfaFar=gfa+farEx; // gfaFar=容積対象の床面積
+  var units=u+u1f;
   // 面積表: 専有＝住戸、共用＝外廊下(2F〜)・階段/EV(全階)・エントランス(1F)。延床＝専有＋共用、施工床＝延床＋バルコニー
-  var senyu=gfa,kyoyo=corrA*resFloors+stairA*floors+evA*floors+entA+comA,nobe=senyu+kyoyo,balcTotal=balcA*resFloors,sekou=nobe+balcTotal;
-  var area={senyu:senyu,corr:corrA*resFloors,stair:stairA*floors,ev:evA*floors,ent:entA,kyoyo:kyoyo,nobe:nobe,balc:balcTotal,sekou:sekou,
+  var senyu=gfa,kyoyo=corrA+stairA+evA+entA+comA,nobe=senyu+kyoyo,balcTotal=balcA,sekou=nobe+balcTotal;
+  var area={senyu:senyu,corr:corrA,stair:stairA,ev:evA,ent:entA,floorTable:FT,custom:FT.length>1,kyoyo:kyoyo,nobe:nobe,balc:balcTotal,sekou:sekou,
     rentable:nobe>0?senyu/nobe*100:0,rentableSekou:sekou>0?senyu/sekou*100:0,avgUnit:units>0?senyu/units:0,
-    perFloor:{senyu:farRes,corr:corrA,stair:stairA,ev:evA,ent:entA+comA,balc:balcA,one:farOne}};
+    perFloor:{senyu:mF.senyu,corr:mF.corr,stair:mF.stair,ev:mF.ev,ent:entA+comA,balc:mF.balc,one:farOne,
+      stair1:list.reduce(function(v,t){return v+((t.type==='stair'||t.type==='elev')&&_flr(t,floors).a===1?t.w*t.d:0);},0)}};
+  farRes=mF.senyu; // 以降の farRes は基準になる階（同じプランが一番多く続く階）の1フロア分
   var siteGross=overrideArea!=null?overrideArea:(polyDone?calcPolyArea()/ppm/ppm:0),r2Ded=_r2Deduct(),siteArea=Math.max(0,siteGross-r2Ded); // 2項道路の後退部分は敷地面積に入れない
   var C=ZONE_CATS[P.cat];
   // 容積率: 前面道路12m未満は 道路幅×係数 との小さい方（法52条2項）
@@ -3222,7 +3432,7 @@ function evalLayout(list,floors,P){
   var farEff=Math.min(P.farDesig,farRoad);
   var farByRoad=farRoad<P.farDesig;
   // 高さ制限
-  var dist=_bldgDistances(list);
+  var dist=_bldgDistances(list,floors,floorH);
   var roadSbMax=0;setbacks.forEach(function(sb){if(sb.type==='road')roadSbMax=Math.max(roadSbMax,sb.dist);});
   var dRoad=dist.road!=null?dist.road:roadSbMax;
   var L=_applicableDist(P.cat,farEff);
@@ -3236,7 +3446,7 @@ function evalLayout(list,floors,P){
     rkeys.forEach(function(ei){var d=dist.roadPer[ei];if(d==null)return;var W=RWE.eff[ei];
       var lim=function(x){return(W+d+x>=L)?Infinity:P.roadSlope*(W+d+x);};
       var xT=dist.roadTall[ei]!=null?dist.roadTall[ei]:d,h=lim(xT);
-      (dist.roadLow[ei]||[]).forEach(function(lo){var hl=LOW_H[lo.type]||floorH,l2=lim(lo.d);if(hl>l2+0.01&&l2<h)h=l2;});
+      (dist.roadLow[ei]||[]).forEach(function(lo){var hl=lo.h||LOW_H[lo.type]||floorH,l2=lim(lo.d);if(hl>l2+0.01&&l2<h)h=l2;});
       if(roadGov===null||h<roadH){roadH=h;roadGov=ei;roadWgov=W;dRoad=d;roadX=xT;
         var nr=(dist.roadLow[ei]||[]).filter(function(o){return Math.abs(o.d-d)<1e-6;})[0];roadNear=nr?nr.type:null;}});
   }else if(rkeys.length){
@@ -3249,12 +3459,16 @@ function evalLayout(list,floors,P){
     var nW=(P.roadWs&&P.roadWs[northEdge]!=null)?P.roadWs[northEdge]:0; // 北側が道路なら、道路の反対側の境界から測る（法56条1項3号）
     if(dist.north!=null){northH=P.northRise+P.northSlope*(dist.north+nW);
       // 低い部分が自分の高さで北側斜線を超える場合だけ、その部分の制限も効かせる
-      (dist.lowNorth||[]).forEach(function(lo){var hl=LOW_H[lo.type]||floorH,lim=P.northRise+P.northSlope*(lo.d+nW);if(hl>lim+0.01&&lim<northH)northH=lim;});}
+      (dist.lowNorth||[]).forEach(function(lo){var hl=lo.h||LOW_H[lo.type]||floorH,lim=P.northRise+P.northSlope*(lo.d+nW);if(hl>lim+0.01&&lim<northH)northH=lim;});}
     else if(northEdge>=0&&!dist.hasBldg)northH=P.northRise+P.northSlope*nW; // 建物未配置: 境界ぎりぎりの値
     else northUnknown=true;
   }
   var nbH=Infinity;
-  if(C.nb&&dist.nbSlant!=null)nbH=C.nb[0]+C.nb[1]*2*dist.nbSlant; // 隣地斜線（後退緩和込みの概算）
+  if(C.nb&&dist.nbSlant!=null){ // 隣地斜線（後退緩和込みの概算）。途中の階までの部分は、その高さで判定
+    var nbLow=(dist.lowNb||[]).filter(function(lo){return lo.h>C.nb[0];}),nbR=nbLow.reduce(function(m,lo){return Math.min(m,lo.d);},dist.nbSlant);
+    nbH=C.nb[0]+C.nb[1]*(nbR+dist.nbSlant);
+    nbLow.forEach(function(lo){var lim=C.nb[0]+C.nb[1]*(nbR+lo.d);if(lo.h>lim+0.01&&lim<nbH)nbH=lim;});
+  }
   var absH=P.absH>0?P.absH:Infinity;
   // 高度地区: 北側の境界からの距離で決まる斜線（1段・2段）と絶対高さ。北側が道路なら道路の反対側から測る
   var kdH=Infinity,kdUnknown=false,kdL=null;
@@ -3263,7 +3477,7 @@ function evalLayout(list,floors,P){
     if(K.abs>0)kdH=K.abs;
     if(K.s>0||K.s2>0){
       if(dist.north!=null){kdL=dist.north+kW;kdH=Math.min(kdH,kLim(kdL));
-        (dist.lowNorth||[]).forEach(function(lo){var hl=LOW_H[lo.type]||floorH,lm=kLim(lo.d+kW);if(hl>lm+0.01&&lm<kdH)kdH=lm;});}
+        (dist.lowNorth||[]).forEach(function(lo){var hl=lo.h||LOW_H[lo.type]||floorH,lm=kLim(lo.d+kW);if(hl>lm+0.01&&lm<kdH)kdH=lm;});}
       else if(northEdge>=0&&!dist.hasBldg)kdH=Math.min(kdH,kLim(kW));
       else kdUnknown=true;}
   }
@@ -3274,10 +3488,11 @@ function evalLayout(list,floors,P){
   var parkRate=units>0?Math.round(p/units*100):0;
   var maxFh=hLimit===Infinity?99:Math.max(1,Math.floor((hLimit+0.01)/floorH));
   var maxFfar=99,denom=farRes+farAll;
-  if(siteArea>0&&denom>0){maxFfar=Math.floor((siteArea*farEff/100-farOne-farEx+farRes)/denom);}
+  if(siteArea>0&&custom){maxFfar=1;for(var nF=2;nF<=99;nF++){var sF=farOne+farEx;list0.forEach(function(t){if(t.type==='unit'&&_flrOk(t,nF)){var q=_flr(t,nF);sF+=t.w*t.d*(q.b-q.a+1);}});if(sF>siteArea*farEff/100+1e-6)break;maxFfar=nF;}}
+  else if(siteArea>0&&denom>0){maxFfar=Math.floor((siteArea*farEff/100-farOne-farEx+farRes)/denom);}
   return{
     floors:floors,resFloors:resFloors,floorH:floorH,buildingH:H,
-    bA:bA,gfa:gfa,gfaFar:gfaFar,farEx:farEx,piloti:pil,bikeArea:bikeT+pil.bike,trashArea:trashT+pil.trash,bikeCap:bikeCap(bikeT)+bikeCap(pil.bike),units:units,unitTiles:u,unit1f:u1f,park:p,mech:mech,parkRate:parkRate,
+    bA:bA,gfa:gfa,gfaFar:gfaFar,farEx:farEx,piloti:pil,bikeArea:bikeT+pil.bike,trashArea:trashT+pil.trash,bikeCap:bikeCap(bikeT)+bikeCap(pil.bike),units:units,unitTiles:mF.units,unit1f:u1f,park:p,mech:mech,parkRate:parkRate,
     farRes:farRes,farOne:farOne,farAll:farAll,siteArea:siteArea,
     bcr:bcr,far:far,bcrLimit:P.bcrLimit,farLimit:farEff,farDesig:P.farDesig,farRoad:farRoad,farByRoad:farByRoad,
     roadW:Wfar,tokuteiWa:tkWa,kdH:kdH,kdUnknown:kdUnknown,kdL:kdL,siteGross:siteGross,r2Ded:r2Ded,roadWs:P.roadWs,roadWEff:RWE,roadGov:roadGov,roadWgov:roadWgov,roadX:roadX,roadNear:roadNear,northRoadW:nW||0,roadSlope:P.roadSlope,roadK:P.roadK,cat:P.cat,
@@ -3393,9 +3608,9 @@ function evacCheck(list,E){
 var _gridCache={};
 var _gridSync=false,_gridTimer=null;
 // 1階で通れないか: 住戸（2階以上）は「1階の使い方」で決まる（通路＝通れる／駐車場・駐輪場など＝通れない）
-function _isBlkT(t,BLK){if(t.type==='unit'&&!BLK.unit){var u=G1_USES[t.g1||'pass'];return !!(u&&u.block);}return !!BLK[t.type];}
+function _isBlkT(t,BLK){if(t.fl&&t.fl.a>1&&(t.type==='stair'||t.type==='elev'))return false;if(t.type==='unit'&&!BLK.unit){var u=G1_USES[t.g1||'pass'];return !!(u&&u.block);}return !!BLK[t.type];}
 // 避難の出口か: エントランスタイルに加え、1階を「エントランス」にした住戸タイル
-function _isStartT(t,starts){return !!starts[t.type]||(!!starts.entrance&&t.type==='unit'&&t.g1==='entrance');}
+function _isStartT(t,starts){if(t.fl&&t.fl.a>1&&t.type==='stair')return false;return !!starts[t.type]||(!!starts.entrance&&t.type==='unit'&&t.g1==='entrance');}
 function _polyBBoxM(){var a=1e18,b=1e18,c=-1e18,d=-1e18;polyPts.forEach(function(p){a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x);d=Math.max(d,p.y);});return{w:(c-a)/ppm,h:(d-b)/ppm};}
 function _gridPath(list,opt){
   var out={need:false,width:opt.width,items:[],note:'',cell:0};
@@ -3707,9 +3922,9 @@ var _shadowCache={},_shadowTimer=null;
 function _shadowBoxes(list,floors,floorH){
   var H=floors*floorH,out=[];
   list.forEach(function(t){
-    var h=0;
-    if(t.type==='unit'||t.type==='corridor'||t.type==='balcony'||t.type==='stair'||t.type==='elev')h=H;
-    else if(t.type==='unit1f'||t.type==='entrance'||t.type==='freeB')h=floorH;
+    var h=0,fb=_flr(t,floors);if(fb.b<fb.a)return;
+    if(t.type==='unit'||t.type==='corridor'||t.type==='balcony'||t.type==='stair'||t.type==='elev')h=fb.b*floorH;
+    else if(t.type==='unit1f'||t.type==='entrance'||t.type==='freeB')h=floorH*fb.b;
     else if(t.type==='bike'||t.type==='trash')h=Math.min(2.5,H);
     if(h>0)out.push({t:t,h:h,C:_rectCorners(t.cx,t.cy,t.w*ppm,t.d*ppm,t.rot||0)});
   });
@@ -3780,7 +3995,7 @@ function shadowCheck(list,E){
   var targ=SP.kind==='low'?(H>7||F>=3):(H>10);
   if(!list.some(function(t){return t.type==='unit'||t.type==='unit1f';})){out.state='none';return out;}
   if(!_compassVecs()){out.state='unknown';out.note='北辺が未指定のため未判定（「🧭 北辺を指定する」）';return out;}
-  var sig=JSON.stringify([list.filter(function(t){return /unit|corridor|balcony|stair|elev|entrance|freeB|bike|trash/.test(t.type);}).map(function(t){return[t.type,Math.round(t.cx),Math.round(t.cy),Math.round(t.rot||0),t.w,t.d];}),polyPts,_roadEdges(),northEdge,P.roadWs,F,P.floorH,SP,ppm,!!_shadowFast]);
+  var sig=JSON.stringify([list.filter(function(t){return /unit|corridor|balcony|stair|elev|entrance|freeB|bike|trash/.test(t.type);}).map(function(t){return[t.type,Math.round(t.cx),Math.round(t.cy),Math.round(t.rot||0),t.w,t.d,t.fl||0];}),polyPts,_roadEdges(),northEdge,P.roadWs,F,P.floorH,SP,ppm,!!_shadowFast]);
   var hit=_shadowCache[sig];
   if(!hit){
     if(!_shadowSync){clearTimeout(_shadowTimer);_shadowTimer=setTimeout(function(){_shadowSync=true;try{updateMetrics();}finally{_shadowSync=false;}},250);out.state='pending';out.note='計算中…';return out;}
@@ -3941,7 +4156,7 @@ function skyCheck(list,E){
   var showAll=!!(document.getElementById('sky-show')||{}).checked;
   // 斜線を超えていない方向は、計画が適合建築物の内側なので必ずOK。計算は「超えている斜線」（表示中はすべて）だけ
   var need={road:E.roadH!==Infinity&&(showAll||H>E.roadH+0.05),nb:E.nbH!==Infinity&&(showAll||H>E.nbH+0.05),north:P.northSlope>0&&!E.northUnknown&&(showAll||H>E.northH+0.05)};
-  var sig=JSON.stringify([list.filter(function(t){return BLDG_TYPES[t.type];}).map(function(t){return[t.type,Math.round(t.cx),Math.round(t.cy),Math.round(t.rot||0),t.w,t.d];}),polyPts,_roadEdges(),northEdge,P,ppm,need]);
+  var sig=JSON.stringify([list.filter(function(t){return BLDG_TYPES[t.type];}).map(function(t){return[t.type,Math.round(t.cx),Math.round(t.cy),Math.round(t.rot||0),t.w,t.d,t.fl||0];}),polyPts,_roadEdges(),northEdge,P,ppm,need]);
   var hit=_skyCache[sig];
   if(!hit){
     if(!_skySync){clearTimeout(_skyTimer);_skyTimer=setTimeout(function(){_skySync=true;try{updateMetrics();}finally{_skySync=false;}},300);out.state='pending';return out;}
@@ -4021,6 +4236,7 @@ function updateQuickSum(){
 function updateMetrics(){
   try{_kdUi();if(polyDone){redrawSb();updateSbList();updatePolyAreaBox();}}catch(e){}
   window._evacRes=null;window._shadowRes=null;window._skyRes=null;window._regionRes=null;var _rdl=document.getElementById('region-detected');if(_rdl)_rdl.textContent='';
+  _markBelow();
   var P=getLegalParams();
   var totalFloors=P.floors,floorH=P.floorH;
   var _fr=document.getElementById('floors-range');if(_fr&&parseFloat(_fr.value)!==totalFloors)_fr.value=Math.min(15,Math.max(2,totalFloors));
@@ -4092,6 +4308,7 @@ function updateMetrics(){
       else legalOk.push('✓ 高度地区OK: 制限'+E.kdH.toFixed(1)+'m（'+P.kd.label+(E.kdL!=null?'、北辺から'+E.kdL.toFixed(1)+'m':'')+'）');
     }else{var _rk=_currentRegion();if(_rk&&{nagareyama:1,kashiwa:1,tsukuba:1,moriya:1,toride:1}[_rk.key])legalOk.push('💡 この市は高度地区の指定があります。都市計画図で種別を確認し、①の「高度地区」で選んでください');}
     if(E.tokuteiWa>0)legalOk.push('📐 特定道路の緩和（法52条9項）: 道路幅に＋'+E.tokuteiWa.toFixed(2)+'m（広い道路まで'+P.tokuteiL+'m）→ 容積率を幅'+E.roadW.toFixed(2)+'mで計算');
+    if(E.area.custom)legalOk.push('📋 階ごとにプランが違うため、途中の階で終わる部分は、その階までの高さで斜線・日影を概算しています');
     // 絶対高さ
     if(E.absH!==Infinity&&buildingH>E.absH+0.05){legalIssues.push('⚠ 絶対高さ超過: '+buildingH.toFixed(1)+'m ＞ '+E.absH+'m（'+Math.floor(E.absH/floorH)+'F以下に）');
       showToast('abs-over','error','絶対高さオーバー','高さ'+buildingH.toFixed(1)+'m ＞ '+E.absH+'m','階数を'+Math.floor(E.absH/floorH)+'F以下にしてください');}
@@ -4251,8 +4468,10 @@ function updateMetrics(){
     '<div class="mc"><div class="ml">専有面積（容積対象）</div><div class="mv">'+Math.round(E.gfa).toLocaleString()+'<span class="mu">㎡</span></div>'+(E.farEx>0?'<div style="font-size:9px;color:var(--text3);">＋管理室など'+Math.round(E.farEx)+'㎡も容積に算入</div>':'')+'</div>'+
     '<div class="mc"><div class="ml">建築面積</div><div class="mv">'+Math.round(E.bA).toLocaleString()+'<span class="mu">㎡</span></div></div>'+
     (E.area.kyoyo>0?'<div class="mc"><div class="ml">延床（専有＋共用）</div><div class="mv">'+Math.round(E.area.nobe).toLocaleString()+'<span class="mu">㎡</span></div></div>'+
-    '<div class="mc"><div class="ml">レンタブル比</div><div class="mv">'+E.area.rentable.toFixed(1)+'<span class="mu">%</span></div></div>':'');
+    '<div class="mc"><div class="ml">レンタブル比</div><div class="mv">'+E.area.rentable.toFixed(1)+'<span class="mu">%</span></div></div>':'')+
+    (E.area.custom?'<div class="mc" style="grid-column:1/-1;"><div class="ml">階別の戸数</div><table style="width:100%;font-size:11px;border-collapse:collapse;">'+E.area.floorTable.slice().reverse().map(function(x){return'<tr><td>'+_fName(x.a,x.b)+'</td><td style="text-align:right;">'+x.units+'戸'+(x.n>1?' × '+x.n+'階':'')+'</td><td style="text-align:right;font-weight:700;">'+x.units*x.n+'戸</td><td style="text-align:right;color:var(--text3);">専有'+Math.round(x.senyu*x.n).toLocaleString()+'㎡</td></tr>';}).join('')+(E.unit1f?'<tr><td>1F</td><td></td><td style="text-align:right;font-weight:700;">'+E.unit1f+'戸</td><td></td></tr>':'')+'</table></div>':'');
   window._planStats={area:E.area,siteArea:siteArea,bcrLimit:bcrLimit,farLimit:farLimit,farDesig:E.farDesig,farByRoad:E.farByRoad,farRoad:E.farRoad,bcr:bcr,far:far,bA:E.bA,gfa:E.gfa,units:totalUnits,park:p,mech:E.mech,parkRate:parkRate,floors:totalFloors,floorH:floorH,buildingH:buildingH,hLimit:hLimit,hGov:E.hGov,northUnknown:E.northUnknown,absH0:P.absH,parkTarget:parkTarget,farRes:E.farRes,farOne:E.farOne,farAll:E.farAll,maxFh:E.maxFh,maxFfar:E.maxFfar,dRoad:E.dRoad,applicableDist:E.applicableDist,roadW:P.roadW};
+  applyFloorView();renderFloorBar();
   _updateLegalBadge();
   drawDims();drawEvac();drawShadow();drawSky();
   // 自動企画の診断カードを表示中なら、手動で動かしても数値を追従させる
@@ -4270,15 +4489,21 @@ var SHEET_FONT='"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu G
 var SHEET_SCALES=[100,150,200,250,300,400,500,600,800,1000,1200,1500,2000,2500,3000];
 function buildPlanSheet(opt){
   opt=opt||{};
-  if(opt.split&&opt.style!=='color')return _buildSplitSheet(opt);
+  var F=_curF(),segs=_floorSegs(tiles,F);
+  // 階でプランが違うときは、重ねて描くと読めないので、図面風は階ごとに並べる。カラーは同じプランが一番多く続く階を描く
+  if((opt.split||segs.length>1)&&opt.style!=='color')return _buildSplitSheet(opt);
+  if(segs.length>1){var ms=_mainSeg(segs),o={};for(var q in opt)o[q]=opt[q];o.tableTiles=tiles;o.paneTiles=tiles.filter(function(t){var r=_flr(t,F);return r.b>=r.a&&(r.a===1||(ms.a>=r.a&&ms.a<=r.b));});o.drawNameExtra='配置計画図（上階は'+_fName(ms.a,ms.b)+'）';return _buildPlanSheetCore(o);}
   return _buildPlanSheetCore(opt);
 }
 // 1枚に「配置図兼1階平面図」と「基準階平面図（2〜N階）」を同じ縮尺で並べる（図面風のみ）
 var F1_ONLY={park:1,driveway:1,mechpark:1,garden:1,entrance:1,free:1,unit1f:1,bike:1,trash:1},UP_ONLY={corridor:1,balcony:1};
 function _buildSplitSheet(opt){
   var k=(opt.dpi||SHEET_DPI)/25.4,PANEL=opt.panel!==false;
-  var R=PANEL?{x:17,y:36,w:273,h:244}:{x:17,y:36,w:366,h:244},gap=10,pw=(R.w-gap)/2;
-  var A1={x:R.x,y:R.y,w:pw,h:R.h},A2={x:R.x+pw+gap,y:R.y,w:pw,h:PANEL?R.h:(258-6-R.y)};
+  var R=PANEL?{x:17,y:36,w:273,h:244}:{x:17,y:36,w:366,h:244},gap=10,F=_curF(),segs=_floorSegs(tiles,F),more=0;
+  if(segs.length>5){more=segs.length-5;segs=segs.slice(0,5);} // 図は1階＋上の階5種類まで
+  var N=segs.length+1,NC=N<=2?2:(N<=4?2:3),NR=Math.ceil(N/NC),gy=20,pw=(R.w-gap*(NC-1))/NC,ph=NR===1?R.h:((PANEL?R.h:216)-gy*(NR-1))/NR;
+  var AR=[];for(var n0=0;n0<N;n0++)AR.push({x:R.x+(n0%NC)*(pw+gap),y:R.y+Math.floor(n0/NC)*(ph+gy),w:pw,h:(NR===1&&n0===1&&!PANEL)?258-6-R.y:ph});
+  var A1=AR[0];
   // 両方に入る縮尺（同じ縮尺にそろえる）
   var pts=[];polyPts.forEach(function(p){pts.push(p);});
   tiles.forEach(function(t){var d=getTileDef(t);_rectCorners(t.cx,t.cy,d.w*ppm,d.d*ppm,t.rot).forEach(function(p){pts.push(p);});});
@@ -4286,38 +4511,40 @@ function _buildSplitSheet(opt){
   if(opt.road!==false&&polyDone)_roadEdges().forEach(function(ei){var A=polyPts[ei],B=polyPts[(ei+1)%polyPts.length],w=_inwardNormal(ei),dp=_rwOf(ei)*ppm;pts.push({x:A.x-w.x*dp,y:A.y-w.y*dp});pts.push({x:B.x-w.x*dp,y:B.y-w.y*dp});});
   if(!pts.length)return null;
   var mnx=1e18,mxx=-1e18,mny=1e18,mxy=-1e18;pts.forEach(function(p){mnx=Math.min(mnx,p.x);mxx=Math.max(mxx,p.x);mny=Math.min(mny,p.y);mxy=Math.max(mxy,p.y);});
-  var wm=(mxx-mnx)/ppm,hm=(mxy-mny)/ppm,S=SHEET_SCALES[SHEET_SCALES.length-1],aw=Math.min(A1.w,A2.w),ah=Math.min(A1.h,A2.h);
+  var wm=(mxx-mnx)/ppm,hm=(mxy-mny)/ppm,S=SHEET_SCALES[SHEET_SCALES.length-1],aw=pw,ah=Math.min.apply(null,AR.map(function(q){return q.h;}));
   for(var i=0;i<SHEET_SCALES.length;i++){var s2=SHEET_SCALES[i];if(wm*1000/s2<=aw&&hm*1000/s2<=ah){S=s2;break;}}
-  var t1=tiles.filter(function(t){return !UP_ONLY[t.type];});
-  var t2=tiles.filter(function(t){return !F1_ONLY[t.type];}).map(function(t){if(t.type!=='unit')return t;var o=Object.create(t);o.g1=undefined;return o;});
+  var t1=tiles.filter(function(t){var r=_flr(t,F);return r.b>=r.a&&(t.type==='unit'?r.a===2:!UP_ONLY[t.type]&&r.a===1);}).map(function(t){if(!t._below)return t;var o=Object.create(t);o.g1=undefined;return o;});
   var base=function(x){var o={};for(var key in opt)o[key]=opt[key];for(var k2 in x)o[k2]=x[k2];return o;};
   var r1=_buildPlanSheetCore(base({pane:'1F',paneArea:A1,forceS:S,paneTiles:t1,rawAnn:true,dimsTiles:tiles}));
-  var r2=_buildPlanSheetCore(base({pane:'2F',paneArea:A2,forceS:S,paneTiles:t2,rawAnn:true,bg:false}));
-  var rb=_buildPlanSheetCore(base({drawPlan:false,forceS:S,noAnn:true,drawNameExtra:'配置図兼1階平面図・基準階平面図'}));
-  if(!r1||!r2||!rb)return null;
+  var one=segs.length===1,ups=segs.map(function(sg,i){
+    var ts=tiles.filter(function(t){var r=_flr(t,F);return !F1_ONLY[t.type]&&sg.a>=r.a&&sg.a<=r.b;}).map(function(t){if(t.type!=='unit')return t;var o=Object.create(t);o.g1=undefined;return o;});
+    return{sg:sg,A:AR[i+1],key:i===0?'F2':'F'+sg.a,r:_buildPlanSheetCore(base({pane:'2F',paneArea:AR[i+1],forceS:S,paneTiles:ts,rawAnn:true,bg:false}))};});
+  var rb=_buildPlanSheetCore(base({drawPlan:false,forceS:S,noAnn:true,drawNameExtra:one?'配置図兼1階平面図・基準階平面図':'配置図兼1階・各階平面図'}));
+  if(!r1||!rb||ups.some(function(u){return !u.r;}))return null;
   var cv=rb.canvas,c=cv.getContext('2d');
-  c.drawImage(r1.canvas,0,0);c.drawImage(r2.canvas,0,0);
+  c.drawImage(r1.canvas,0,0);ups.forEach(function(u){c.drawImage(u.r.canvas,0,0);});
   function mm(v){return v*k;}
   var fl=getLegalParams().floors;
   c.font='700 '+mm(3.6).toFixed(1)+'px '+SHEET_FONT;c.fillStyle='#111';c.textAlign='left';c.textBaseline='alphabetic';
-  [[A1,'1階平面図（配置図）'],[A2,'基準階平面図（2〜'+fl+'階）']].forEach(function(x){var A=x[0];c.fillText(x[1],mm(A.x),mm(A.y-12));var w=c.measureText(x[1]).width;c.lineWidth=mm(0.3);c.strokeStyle='#111';c.beginPath();c.moveTo(mm(A.x),mm(A.y-10.6));c.lineTo(mm(A.x)+w,mm(A.y-10.6));c.stroke();});
+  [[A1,'1階平面図（配置図）']].concat(ups.map(function(u){return[u.A,one?'基準階平面図（2〜'+fl+'階）':(u.sg.a===u.sg.b?u.sg.a:u.sg.a+'〜'+u.sg.b)+'階平面図'];})).forEach(function(x){var A=x[0];c.fillText(x[1],mm(A.x),mm(A.y-12));var w=c.measureText(x[1]).width;c.lineWidth=mm(0.3);c.strokeStyle='#111';c.beginPath();c.moveTo(mm(A.x),mm(A.y-10.6));c.lineTo(mm(A.x)+w,mm(A.y-10.6));c.stroke();});
   c.font='400 '+mm(2.2).toFixed(1)+'px '+SHEET_FONT;c.fillStyle='#475569';
   c.fillText('点線＝上階の外形（ピロティ）',mm(A1.x)+mm(56),mm(A1.y-12));
-  c.lineWidth=mm(0.2);c.strokeStyle='#111';c.setLineDash([mm(1.2),mm(1.2)]);c.beginPath();c.moveTo(mm(A1.x+pw+gap/2),mm(R.y-14));c.lineTo(mm(A1.x+pw+gap/2),mm(R.y+R.h));c.stroke();c.setLineDash([]);
+  if(more)c.fillText('※ このほか'+more+'種類の階があります（図は省略）',mm(R.x),mm(R.y+R.h+4));
+  if(NR===1){c.lineWidth=mm(0.2);c.strokeStyle='#111';c.setLineDash([mm(1.2),mm(1.2)]);c.beginPath();c.moveTo(mm(A1.x+pw+gap/2),mm(R.y-14));c.lineTo(mm(A1.x+pw+gap/2),mm(R.y+R.h));c.stroke();c.setLineDash([]);}
   // 注記は階ごとに別のキー（F1| / F2|）で手修正を管理
   _keyAnn(r1.autoAnn,r1.frame);r1.autoAnn.forEach(function(it){it.key='F1|'+it.key;it.lkey=null;});
-  _keyAnn(r2.autoAnn,r2.frame);r2.autoAnn.forEach(function(it){it.key='F2|'+it.key;it.lkey=null;});
-  var ann=r1.autoAnn.concat(r2.autoAnn);
-  var frame={multi:true,panes:[{id:'F1',rect:A1,FR:r1.frame},{id:'F2',rect:A2,FR:r2.frame}]};
+  var ann=r1.autoAnn.slice(),snp=r1.snaps.slice();
+  ups.forEach(function(u){_keyAnn(u.r.autoAnn,u.r.frame);u.r.autoAnn.forEach(function(it){it.key=u.key+'|'+it.key;it.lkey=null;});ann=ann.concat(u.r.autoAnn);snp=snp.concat(u.r.snaps);});
+  var frame={multi:true,panes:[{id:'F1',rect:A1,FR:r1.frame}].concat(ups.map(function(u){return{id:u.key,rect:u.A,FR:u.r.frame};}))};
   var finalAnn=applySheetEdits(ann,frame);
   if(!opt.noAnn)finalAnn.forEach(function(it){drawAnn(c,it,k);});
-  return{canvas:cv,scale:S,ann:finalAnn,autoAnn:ann,snaps:r1.snaps.concat(r2.snaps),k:k,frame:frame};
+  return{canvas:cv,scale:S,ann:finalAnn,autoAnn:ann,snaps:snp,k:k,frame:frame};
 }
 // 追加する文字・寸法が、どちらの図（1階／基準階）の上かで基準を選ぶ
 function _frameAt(p){
   var F=_sheetCache&&_sheetCache.frame;if(!F)return{fr:null,pane:null};
   if(!F.multi)return{fr:F,pane:null};
-  var best=F.panes[0];F.panes.forEach(function(q){var r=q.rect;if(p.x>=r.x-5&&p.x<=r.x+r.w+5)best=q;});
+  var best=F.panes[0];F.panes.forEach(function(q){var r=q.rect;if(p.x>=r.x-5&&p.x<=r.x+r.w+5&&p.y>=r.y-12)best=q;});
   return{fr:best.FR,pane:best.id};
 }
 // pane: '1F'（配置図兼1階）/'2F'（基準階）のときは、その階に見えるタイルだけで図面部分だけを描く（枠・表・表題欄は描かない）
@@ -4542,6 +4769,7 @@ function _buildPlanSheetInner(opt){
     var d=getTileDef(t),cp=P({x:t.cx,y:t.cy}),minSide=Math.min(d.w,d.d)*1000/S,maxSide=Math.max(d.w,d.d)*1000/S,a=d.w*d.d;
     var r=t.rot*Math.PI/180,longAng=d.w>=d.d?r:r+Math.PI/2;
     function two(l1,l2,sz,ang){var A2=ang||0;while(A2>Math.PI/2+1e-6)A2-=Math.PI;while(A2<-Math.PI/2-1e-6)A2+=Math.PI;var off=mm(sz*0.62),nx=-Math.sin(A2),ny=Math.cos(A2);textAt(l1,{x:cp.x-nx*off,y:cp.y-ny*off},A2,sz,'#111',false,'center',true);textAt(l2,{x:cp.x+nx*off,y:cp.y+ny*off},A2,sz,'#111',false,'center',true);}
+    if(opt.pane==='1F'&&t.type==='unit'&&t._below)return; // 下に1階のタイルがあれば、そちらの名前だけ書く
     if(opt.pane==='1F'&&t.type==='unit'){ // 1階平面図: 住戸の下の使い方を書く
       var g1=t.g1||'pass',wmm=d.w*1000/S*0.9,fz=function(str,mx){return Math.min(mx,wmm/Math.max(1,str.length));};
       if(minSide<=4)return;
@@ -4725,7 +4953,7 @@ function _buildPlanSheetInner(opt){
   text('m',{x:sbx+mm(seg*segs)+mm(3),y:sby-mm(3)},2,'#111',false,'left',false);
   text('S=1/'+S+'（A3）',{x:sbx+mm(seg*segs)+mm(10),y:sby-mm(1)},3,'#111',true,'left',false);
   // ── 右側の表 ──
-  var P0=getLegalParams(),E=evalLayout(_tileListFromTiles(tiles),P0.floors,P0),A=E.area;
+  var P0=getLegalParams(),E=evalLayout(_tileListFromTiles(opt.tableTiles||tiles),P0.floors,P0),A=E.area;
   var zoneSel=document.getElementById('zone-preset');
   var zoneTxt=(zoneSel&&zoneSel.value&&zoneSel.options[zoneSel.selectedIndex])?zoneSel.options[zoneSel.selectedIndex].text:((ZONE_CATS[P0.cat]||ZONE_CATS.res).label+'（カスタム）');
   var addr=((document.getElementById('plan-address')||{value:''}).value||'').trim();
@@ -4767,9 +4995,10 @@ function _buildPlanSheetInner(opt){
   var pf=A.perFloor,res=E.resFloors;
   function f2(v){return v>0?(Math.round(v*100)/100).toLocaleString():'—';}
   trow(['階','専有','共用','バルコニー','計'],true);
-  var one1Sen=pf.one,one1Kyo=pf.stair+pf.ev+pf.ent;
+  var one1Sen=pf.one,one1Kyo=pf.stair1+pf.ent;
   trow(['1F',f2(one1Sen),f2(one1Kyo),'—',f2(one1Sen+one1Kyo)]);
-  if(res>0){var sen=pf.senyu,kyo=pf.corr+pf.stair+pf.ev;trow(['2F〜'+E.floors+'F（各階）',f2(sen),f2(kyo),f2(pf.balc),f2(sen+kyo)]);}
+  if(res>0){var FTs=A.floorTable;if(FTs.length>6){var rest=FTs.slice(5);FTs=FTs.slice(0,5);var rs={txt:'ほか '+_fName(rest[0].a,rest[rest.length-1].b)+' 計',senyu:0,corr:0,stair:0,ev:0,balc:0};rest.forEach(function(x){['senyu','corr','stair','ev','balc'].forEach(function(q){rs[q]+=x[q]*x.n;});});FTs.push(rs);}
+    FTs.forEach(function(x){var kyo=x.corr+x.stair+x.ev;trow([x.txt||(FTs.length===1?'2F〜'+E.floors+'F（各階）':_fName(x.a,x.b)+'（'+x.units+'戸'+(x.n>1?'・各階':'')+'）'),f2(x.senyu),f2(kyo),f2(x.balc),f2(x.senyu+kyo)]);});}
   trow(['合計',f2(A.senyu),f2(A.kyoyo),f2(A.balc),f2(A.nobe)],true);
   y+=mm(3);
   sect('法規チェック（概算）');
@@ -5414,7 +5643,7 @@ var _tch={mode:null,target:null,sx:0,sy:0,lx:0,ly:0,moved:false,multi:false};
 var pinchStartDist=0,pinchStartZoom=1,pinchStartPanX=0,pinchStartPanY=0,pinchMidX=0,pinchMidY=0;
 function getTouchDist(te){var t0=te.touches[0],t1=te.touches[1];return Math.sqrt(Math.pow(t1.clientX-t0.clientX,2)+Math.pow(t1.clientY-t0.clientY,2));}
 function getTouchMid(te){var t0=te.touches[0],t1=te.touches[1];return{x:(t0.clientX+t1.clientX)/2,y:(t0.clientY+t1.clientY)/2};}
-function _isUiOverlay(el){return !!(el&&el.closest&&el.closest('#sel-bar,#mode-badge,#hud,#shortcut-hint,#quick-sum,#layer-btn,#layer-pop,button,input,select'));}
+function _isUiOverlay(el){return !!(el&&el.closest&&el.closest('#sel-bar,#floor-bar,#mode-badge,#hud,#shortcut-hint,#quick-sum,#layer-btn,#layer-pop,button,input,select'));}
 function _isSvgInteractive(el){
   // タイル（tileG内のg）、ハンドル、敷地の頂点、測定線の端点など pointer-events を持つ SVG 要素
   if(!el||!el.ownerSVGElement&&el.tagName!=='svg')return false;
@@ -5597,7 +5826,7 @@ function buildProjectData(opts){
     polygon:{pts:polyPts.map(function(p){return{x:p.x,y:p.y};}),done:polyDone},
     setbacks:setbacks.map(function(s){return{edge:s.edge,type:s.type,dist:s.dist,r2:!!s.r2};}),
     tiles:tiles.map(function(t){
-      return{id:t.id,type:t.type,cx:t.cx,cy:t.cy,rot:t.rot,rW:(t.rW!=null?t.rW:null),customW:(t.customW!=null?t.customW:null),customD:(t.customD!=null?t.customD:null),g1:t.g1||null,mech:t.mech||null,
+      return{id:t.id,type:t.type,cx:t.cx,cy:t.cy,rot:t.rot,rW:(t.rW!=null?t.rW:null),customW:(t.customW!=null?t.customW:null),customD:(t.customD!=null?t.customD:null),g1:t.g1||null,fl:t.fl?{a:t.fl.a,b:t.fl.b}:null,mech:t.mech||null,
         autoGen:!!t.autoGen,freeConfig:t.freeConfig?{name:t.freeConfig.name,w:t.freeConfig.w,d:t.freeConfig.d,bldg:!!t.freeConfig.bldg}:null};
     }),
     groups:groups.map(function(g){return{id:g.id,tileIds:g.tileIds.slice()};}),
@@ -5752,6 +5981,7 @@ function _applyProjectDataInner(data){
   setbacks=(data.setbacks||[]).filter(function(x){return x.edge<polyPts.length;}).map(function(x){return{edge:x.edge,type:x.type,dist:x.dist,r2:!!x.r2};});
 
   // ── タイル ──
+  floorView=0;_flrFormOpen=false;
   tiles.slice().forEach(function(t){t.g.remove();var p2=document.getElementById('HP'+t.id);if(p2)p2.remove();});
   tiles=[];selectedTiles=[];selectedTile=null;groups=[];
   uid=0;
@@ -5763,6 +5993,7 @@ function _applyProjectDataInner(data){
     if(td.customW!==null&&td.customW!==undefined)t.customW=td.customW;
     if(td.customD!==null&&td.customD!==undefined)t.customD=td.customD;
     if(td.g1&&G1_USES[td.g1])t.g1=td.g1;
+    t.fl=_readFl(td.type,td.fl);
     _restoreMech(t,td);
     if(td.autoGen)t.autoGen=true; // 自動配置タイルの印も復元（再実行で二重にならない）
     if(tmp)freeConfig=tmp;
@@ -6711,7 +6942,7 @@ function applyAutoPlan(key){
 }
 // 自動案を適用したあとに、手で動かした・消した・階数や法規条件を変えた…を見分けるための「配置の指紋」
 function _layoutSig(){
-  return JSON.stringify([tiles.map(function(t){return[t.type,t.g1||'',Math.round(t.cx*10),Math.round(t.cy*10),Math.round((t.rot||0)*10),t.customW==null?null:t.customW,t.customD==null?null:t.customD];}),getLegalParams(),overrideArea,Math.round(ppm*1000)]);
+  return JSON.stringify([tiles.map(function(t){return[t.type,t.g1||'',t.fl||0,Math.round(t.cx*10),Math.round(t.cy*10),Math.round((t.rot||0)*10),t.customW==null?null:t.customW,t.customD==null?null:t.customD];}),getLegalParams(),overrideArea,Math.round(ppm*1000)]);
 }
 function _autoIsStale(){return !!(autoPlans&&autoAppliedKey&&autoPlans._sig&&autoPlans._sig!==_layoutSig());}
 var _AUTO_STALE_MSG='⚠ 自動作成のあとで、配置・階数・法規の条件が変わっています。A案・B案の数値は<b>自動作成した時点の値</b>です。いまの数値は画面上の建蔽率・容積率・戸数や法規チェックを見てください（「適用する」で自動案に戻せます）。';
@@ -6934,6 +7165,7 @@ function renderPlanDiag(){
   lines.push('建築面積: '+Math.round(st.bA).toLocaleString()+'㎡ 建蔽率'+st.bcr.toFixed(1)+'%/上限'+st.bcrLimit+'%（消化'+Math.round(bcrUse)+'%）'+(bcrOK?'':' ←超過'));
   if(A.kyoyo>0)lines.push('延床面積: '+Math.round(A.nobe).toLocaleString()+'㎡（専有'+Math.round(A.senyu).toLocaleString()+'＋共用'+Math.round(A.kyoyo).toLocaleString()+'） 施工床'+Math.round(A.sekou).toLocaleString()+'㎡ レンタブル比'+A.rentable.toFixed(1)+'%');
   lines.push('容積対象(専有): '+Math.round(st.gfa).toLocaleString()+'㎡ 容積率'+st.far.toFixed(1)+'%/'+farTxt+'（消化'+Math.round(volUse)+'%）'+(farOK?'':' ←超過'));
+  if(st.area&&st.area.custom)lines.push('階別の戸数: '+st.area.floorTable.map(function(x){return _fName(x.a,x.b)+' '+x.units+'戸'+(x.n>1?'×'+x.n:'');}).join('、'));
   lines.push('総戸数: '+st.units+'戸'+(st.units>0?'（1戸あたり土地'+(tsubo/st.units).toFixed(1)+'坪）':''));
   if(ap&&ap.orientLabel!==undefined)lines.push('開口方位: '+ap.orientLabel+'向き'+(ap.balconies?('（バルコニー'+ap.balconies+'戸分 自動作図）'):''));
   lines.push('駐車: '+st.park+'台（充足'+st.parkRate+'%'+(pTarget>0?'/目標'+pTarget+'%':'')+'）'+(parkOK?'':' ←不足'));
